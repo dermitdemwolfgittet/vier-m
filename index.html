@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vier M Lernbegleiter</title>
+<meta name="description" content="Interaktiver Lern- und Trainingsbegleiter zum Barista Grundkurs – die magischen vier M.">
+<meta name="theme-color" content="#FBF8F4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vier M">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  if (window.tailwind) tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          paper: '#FBF8F4',
+          crema: '#F3ECE3',
+          sand: '#E6DACB',
+          bean: '#2A1E17',
+          roast: '#5A3A26',
+          caramel: '#B07A4A',
+          'caramel-ink': '#8A5A2E',
+          ink: '#3D4852',
+          'ink-soft': '#6B7580',
+          sage: '#6F7F5E',
+          berry: '#A6463B'
+        },
+        fontFamily: {
+          display: ['Fraunces', 'Georgia', 'serif'],
+          sans: ['Inter', 'system-ui', 'sans-serif']
+        }
+      }
+    }
+  };
+</script>
+<style type="text/tailwindcss">
+  @layer components {
+    .card { @apply bg-white border border-sand rounded-2xl; }
+    .eyebrow { @apply text-xs uppercase tracking-[.16em] font-semibold text-caramel-ink; }
+    .label { @apply text-xs font-semibold uppercase tracking-wider text-ink-soft; }
+    .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-caramel focus-visible:ring-offset-2 disabled:opacity-40 disabled:cursor-not-allowed; }
+    .btn-primary { @apply bg-bean text-paper hover:bg-roast; }
+    .btn-ghost { @apply border border-sand text-bean bg-paper hover:bg-crema; }
+    .btn-light { @apply bg-paper text-bean hover:bg-crema; }
+    .btn-accent { @apply bg-caramel-ink text-white hover:bg-roast; }
+    .opt { @apply w-full text-left rounded-xl border border-sand bg-paper px-4 py-3 text-sm text-ink transition enabled:hover:border-caramel enabled:hover:bg-crema; }
+    .opt-correct { @apply border-sage bg-sage/10 text-bean font-medium; }
+    .opt-wrong { @apply border-berry bg-berry/10 text-bean; }
+    .input { @apply w-full rounded-xl border border-sand bg-paper px-3 py-2.5 text-bean focus:outline-none focus:ring-2 focus:ring-caramel; }
+    .lesson p + p, .lesson p + ul, .lesson ul + p, .lesson p + ol, .lesson p + div, .lesson div + p { @apply mt-3; }
+    .lesson strong { @apply text-bean font-semibold; }
+    .lesson ul { @apply space-y-1.5 list-disc pl-5; }
+    .lesson ol { @apply space-y-1.5 list-decimal pl-5; }
+    .nav-item { @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-ink hover:bg-crema transition; }
+    .nav-item[aria-current="page"] { @apply bg-bean text-paper hover:bg-bean; }
+    .pill { @apply shrink-0 inline-flex items-center min-h-[44px] rounded-full border border-sand bg-paper px-4 text-sm font-semibold text-ink whitespace-nowrap; }
+    .pill[aria-current="page"] { @apply bg-bean text-paper border-bean; }
+    .sym-chip { @apply rounded-xl border border-sand bg-paper px-3 py-2 text-left text-sm text-bean transition hover:border-caramel; }
+    .sym-chip[aria-pressed="true"] { @apply bg-bean text-paper border-bean; }
+    .preset { @apply inline-flex items-center min-h-[44px] rounded-full border border-sand bg-paper px-4 text-sm font-semibold text-bean hover:border-caramel; }
+    .preset[aria-pressed="true"] { @apply bg-caramel-ink text-white border-caramel-ink; }
+    .tab { @apply min-h-[44px] rounded-full px-4 text-sm font-semibold text-ink hover:bg-crema; }
+    .tab[aria-selected="true"] { @apply bg-bean text-paper; }
+  }
+</style>
+<style>
+  html { scroll-behavior: smooth; }
+  html, body { background: #FBF8F4; color: #3D4852; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: #FBF8F4; }
+  a:focus-visible, button:focus-visible, input:focus-visible, label:focus-within { outline: 2px solid #8A5A2E; outline-offset: 2px; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+  .fade-in { animation: fadeIn .45s ease both; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px; background: #E6DACB; outline: none; cursor: pointer; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #5A3A26; border: 3px solid #FBF8F4; box-shadow: 0 1px 5px rgba(42,30,23,.35); }
+  input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #5A3A26; border: 3px solid #FBF8F4; box-shadow: 0 1px 5px rgba(42,30,23,.35); }
+  input[type=range]:focus-visible::-webkit-slider-thumb { outline: 2px solid #B07A4A; outline-offset: 2px; }
+  .bubble { animation: rise 0.9s linear infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes rise { 0% { transform: translateY(0); opacity: .9; } 100% { transform: translateY(-14px); opacity: 0; } }
+  .swirl { animation: spin 1.1s linear infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .pulse-ring { animation: pulseRing 1.4s ease-out infinite; }
+  @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(176,122,74,.55); } 100% { box-shadow: 0 0 0 12px rgba(176,122,74,0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .fade-in, .bubble, .swirl, .pulse-ring { animation: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px;font:16px -apple-system,sans-serif;color:#2A1E17">Bitte öffne diese Seite in Safari oder Chrome – die App benötigt JavaScript.</p></noscript>
+<div class="font-sans text-ink antialiased">
+
+<header style="top:env(safe-area-inset-top,0px)" class="sticky z-30 bg-paper/90 backdrop-blur border-b border-sand">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center gap-4">
+    <a href="#home" class="flex items-center gap-2.5 shrink-0" aria-label="Zur Übersicht">
+      <span class="w-9 h-9 rounded-full bg-bean text-paper grid place-items-center font-display text-sm font-semibold">4M</span>
+      <span class="leading-tight">
+        <span class="block font-display text-bean text-lg">Vier M</span>
+        <span class="block text-xs uppercase tracking-[.18em] text-ink-soft">Barista Lernbegleiter</span>
+      </span>
+    </a>
+    <div class="ml-auto flex items-center gap-3 w-36 sm:w-64" aria-label="Lernfortschritt">
+      <div class="flex-1 h-2 rounded-full bg-sand overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="5" id="progress-track">
+        <div id="progress-bar" class="h-full bg-caramel transition-all duration-700" style="width:0"></div>
+      </div>
+      <span id="progress-text" class="text-xs font-semibold text-ink tabular-nums whitespace-nowrap">0/5</span>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="lg:hidden max-w-6xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto no-scrollbar" aria-label="Module"></nav>
+</header>
+
+<div class="max-w-6xl mx-auto px-4 lg:grid lg:grid-cols-[230px_1fr] lg:gap-10">
+  <aside class="hidden lg:block">
+    <nav id="side-nav" class="sticky top-24 py-8 space-y-1" aria-label="Module"></nav>
+  </aside>
+  <main id="app" class="py-6 lg:py-8 min-w-0"></main>
+</div>
+
+<footer class="border-t border-sand mt-12">
+  <div class="max-w-6xl mx-auto px-4 py-6 flex flex-wrap gap-3 justify-between text-xs text-ink-soft">
+    <span>Basierend auf dem Schulungshandbuch „Barista Grundkurs“ · Lucas Brand</span>
+    <button type="button" id="reset-progress" class="underline hover:text-berry">Lernfortschritt zurücksetzen</button>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   Speicher (Local Storage, robust gegen fehlenden Zugriff)
+   ========================================================= */
+const STORE_KEY = 'vier-m-barista-v1';
+const DEFAULT_STATE = { completed: [], scores: {}, checklist: {} };
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) return Object.assign({}, DEFAULT_STATE, JSON.parse(raw));
+  } catch (e) { /* Speicher nicht verfügbar */ }
+  return JSON.parse(JSON.stringify(DEFAULT_STATE));
+}
+let state = loadState();
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* ignorieren */ }
+}
+
+/* =========================================================
+   Helfer
+   ========================================================= */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const fmt = (n, d = 1) => Number(n).toLocaleString('de-DE', { minimumFractionDigits: 0, maximumFractionDigits: d });
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+let activeTimers = [];
+function trackTimer(id) { activeTimers.push(id); return id; }
+function clearTimers() { activeTimers.forEach(id => clearInterval(id)); activeTimers = []; }
+function fillRange(el) {
+  const p = (el.value - el.min) / (el.max - el.min) * 100;
+  el.style.background = `linear-gradient(to right, #B07A4A ${p}%, #E6DACB ${p}%)`;
+}
+function shell(id, kicker, title, desc) {
+  return `<div><p class="eyebrow">${kicker}</p>
+    <h2 class="font-display text-2xl sm:text-3xl text-bean mt-1">${title}</h2>
+    <p class="text-sm text-ink-soft mt-2 max-w-2xl">${desc}</p></div>
+    <div class="mt-5" id="${id}-body"></div>`;
+}
+const merke = t => `<div class="mt-5 flex gap-3 rounded-xl bg-crema p-4"><span class="eyebrow shrink-0 pt-0.5">Merke</span><p class="text-sm text-bean">${t}</p></div>`;
+
+/* =========================================================
+   Inhalte: Module, Lernkarten, Quizze
+   ========================================================= */
+const MODULES = [
+{
+  id: 'm1', m: 'Miscela', title: 'Bohne, Röstung & Frische', short: 'Bohne & Frische',
+  intro: 'Das erste „M“ – die Mischung. Nur wer die Bohne kennt, kann ihr volles Potenzial in der Tasse entfalten.',
+  goals: ['Den Weg der Bohne erklären', 'Espresso- und Filterröstung unterscheiden', 'Das Frische-Fenster anwenden'],
+  lessons: [
+    { t: 'Von der Kirsche zur Bohne',
+      b: `<p>Kaffee wächst unter spezifischen klimatischen Bedingungen in den Tropen – im sogenannten <strong>Kaffeegürtel</strong>. Boden, Höhe und Klima prägen den Charakter der späteren Bohne.</p>
+          <p>Nach der Ernte wird das Fruchtfleisch der Kirsche entfernt, um an die Bohne zu gelangen. Die gewählte <strong>Verarbeitungsmethode</strong> hat enormen Einfluss auf das Geschmacksprofil.</p>`,
+      key: 'Jeder Schritt – Anbau, Ernte, Verarbeitung – formt das Geschmackspotenzial, lange bevor der Kaffee die Maschine sieht.' },
+    { t: 'Arabica & Robusta',
+      b: `<p>Zwei Hauptsorten dominieren die Kaffeewelt und bilden das Fundament fast jeder Espressomischung: <strong>Arabica</strong> und <strong>Robusta</strong>. Sie unterscheiden sich fundamental in Geschmacksprofil und Eigenschaften.</p>
+          <p>Über Auswahl und Mischverhältnis kreiert der Röster einen Charakter – etwa <strong>fruchtig-komplex</strong> oder <strong>kräftig-schokoladig</strong>.</p>`,
+      key: 'Sorte und Mischverhältnis sind die primären Stellschrauben für den Geschmack.' },
+    { t: 'Espresso braucht eine Espressoröstung',
+      b: `<p>Nicht jede Bohne passt in den Siebträger. Der Unterschied liegt im <strong>Röstprofil</strong>:</p>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="rounded-xl border border-sand p-4 bg-paper"><p class="label">Filterröstung</p><p class="mt-1 text-sm">Heller geröstet, betont feine, oft säurebetonte Noten. Unter Druck extrahiert: <strong>sauer und unausgewogen</strong>.</p></div>
+            <div class="rounded-xl border border-caramel/50 p-4 bg-crema/60"><p class="label">Espressoröstung</p><p class="mt-1 text-sm">Auf die schnelle Hochdruck-Extraktion abgestimmt – die Voraussetzung für einen <strong>runden Espresso</strong>.</p></div>
+          </div>`,
+      key: 'Eine geeignete Espressoröstung ist nicht verhandelbar.' },
+    { t: 'Der Röstgrad als Hebel',
+      b: `<p>Die Röstung setzt durch hunderte chemische Reaktionen die Aromen frei. Für Espresso werden tendenziell <strong>dunklere Röstungen</strong> bevorzugt, weil sie:</p>
+          <ul><li>den <strong>Säuregehalt reduzieren</strong> – angenehmer bei der konzentrierten Extraktion,</li><li><strong>Röstaromen</strong> hervorheben und</li><li>für einen <strong>kräftigeren Körper</strong> sorgen.</li></ul>` },
+    { t: 'Das Frische-Fenster',
+      b: `<p>Kaffee ist ein Frischeprodukt. Zwei Zeitregeln gelten:</p>
+          <ol><li><strong>Nicht zu frisch:</strong> Direkt nach der Röstung steckt viel CO₂ in der Bohne. Mindestens <strong>eine Woche ausgasen</strong> lassen – sonst stört das Gas die Extraktion und der Bezug sprudelt unkontrolliert.</li>
+          <li><strong>Nicht zu alt:</strong> Flüchtige Aromen bauen sich ab. Ideal ist der Verbrauch innerhalb der <strong>ersten 4 bis 8 Wochen</strong> nach dem Röstdatum.</li></ol>`,
+      key: 'Ruhe mindestens 1 Woche, verbrauchen innerhalb von 4–8 Wochen. Teste es gleich im Frische-Check unten.' }
+  ],
+  tools: ['freshness'],
+  quiz: [
+    { q: 'Ein Gast bringt hell geröstete Filterbohnen mit. Was passiert, wenn du daraus Espresso ziehst?',
+      o: ['Der Espresso wird unangenehm sauer und unausgewogen', 'Der Espresso wird besonders süß und komplex', 'Die Crema wird dicker und stabiler', 'Kein Unterschied – Bohne ist Bohne'], c: 0,
+      e: 'Helle Röstungen betonen feine, säurebetonte Noten. Die schnelle Extraktion unter hohem Druck verträgt das nicht: Die Säure dominiert, der Espresso wird sauer und unausgewogen.',
+      w: { 3: 'Genau das ist laut Handbuch ein kritischer Fehler: Das Röstprofil entscheidet, ob eine Bohne für den Siebträger taugt.' } },
+    { q: 'Die Bohnen wurden vor 3 Tagen geröstet. Der Bezug sprudelt und läuft unruhig. Was ist die Ursache?',
+      o: ['Zu viel eingeschlossenes CO₂ – der Kaffee muss noch ausgasen', 'Die Bohnen sind bereits zu alt', 'Die Maschine ist zu heiß', 'Der Mahlgrad ist zu fein'], c: 0,
+      e: 'Direkt nach der Röstung enthält die Bohne viel CO₂. Es stört die Extraktion und führt zu einem sprudelnden, unkontrollierten Bezug. Lass den Kaffee mindestens eine Woche ruhen.' },
+    { q: 'In welchem Zeitraum nach dem Röstdatum ist Espresso idealerweise zu verbrauchen?',
+      o: ['In den ersten 1–3 Tagen', 'Innerhalb der ersten 4 bis 8 Wochen (nach mind. 1 Woche Ruhe)', 'Nach 3–6 Monaten', 'Das Röstdatum spielt keine Rolle'], c: 1,
+      e: 'Nach mindestens einer Woche Ausgasen beginnt das Fenster. Nach 4–8 Wochen bauen sich die flüchtigen Aromen ab – der Kaffee verliert an Komplexität und Tiefe.',
+      w: { 0: 'In den ersten Tagen ist zu viel CO₂ in der Bohne – der Bezug wird unruhig.' } },
+    { q: 'Welche Effekte hat eine dunklere Röstung für Espresso?',
+      o: ['Mehr Säure und weniger Körper', 'Weniger Säure, intensivere Röstaromen, kräftigerer Körper', 'Mehr CO₂ und längere Haltbarkeit', 'Hellere Crema und mehr Fruchtnoten'], c: 1,
+      e: 'Dunklere Röstungen reduzieren den Säuregehalt, heben Röstaromen hervor und sorgen für einen kräftigeren Körper – ideal für die konzentrierte Espresso-Extraktion.' }
+  ]
+},
+{
+  id: 'm2', m: 'Macchina & Macinacaffè', title: 'Maschine, Mühle & Extraktion', short: 'Mühle & Extraktion',
+  intro: 'Die „Königsklasse“: Hier entscheiden Präzision, Verständnis und sauberes Arbeiten über das Ergebnis in der Tasse.',
+  goals: ['Equipment korrekt vorbereiten', 'Den Mahlgrad gezielt steuern', 'Extraktionsfehler erkennen und korrigieren'],
+  lessons: [
+    { t: 'Wärme als Erfolgsfaktor',
+      b: `<p>Kaltes Metall entzieht dem Brühwasser schlagartig Energie – das führt zu <strong>Unterextraktion</strong> und saurem Geschmack.</p>
+          <p>Darum heizt du die ganze Kette vor:</p>
+          <div class="flex flex-wrap items-center gap-2 text-sm">${['Maschine', 'Siebträger', 'Brühgruppe', 'Tassen'].map((x, i) => `<span class="rounded-full bg-crema px-3 py-1 font-medium text-bean">${x}</span>${i < 3 ? '<span class="text-caramel">→</span>' : ''}`).join('')}</div>`,
+      key: 'Ziel: stabile 92–93,5 °C Brühtemperatur direkt am Kaffeemehl.' },
+    { t: 'Sauberkeit & Flushen',
+      b: `<p>Kaffee enthält Fette und Öle, die mit der Zeit <strong>ranzig</strong> werden und jeden folgenden Espresso verfälschen. Brühgruppe und Siebträger werden daher regelmäßig gereinigt.</p>
+          <p><strong>Flushen:</strong> Kurz vor dem Einspannen des befüllten Siebträgers einige Sekunden Wasser aus der Brühgruppe spülen. Doppelter Nutzen:</p>
+          <ul><li>reinigt die Dusche von alten Kaffeeresten,</li><li>stabilisiert die Wassertemperatur für den Bezug.</li></ul>` },
+    { t: 'Die Mühle ist das Herzstück',
+      b: `<p>Die Mühle ist für die Qualität oft wichtiger als die Maschine. Der <strong>Mahlgrad</strong> ist der mächtigste Hebel: Er bestimmt den Widerstand des Kaffeemehls – und damit die Kontaktzeit und welche Aromen gelöst werden.</p>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="rounded-xl border border-sand p-4 bg-paper"><p class="label">Zu grob</p><p class="mt-1 text-sm">Wenig Widerstand → zu schneller Durchlauf → <strong>sauer</strong> (Unterextraktion). Korrektur: <strong>feiner</strong>.</p></div>
+            <div class="rounded-xl border border-sand p-4 bg-paper"><p class="label">Zu fein</p><p class="mt-1 text-sm">Viel Widerstand → zu langsamer Durchlauf → <strong>bitter</strong> (Überextraktion). Korrektur: <strong>gröber</strong>.</p></div>
+          </div>`,
+      key: 'Schnell + sauer → feiner. Langsam + bitter → gröber.' },
+    { t: 'Input & Output wiegen',
+      b: `<p>Eine Digitalwaage mit <strong>0,1-g-Schritten</strong> ist besonders für Einsteiger unerlässlich. Nur wenn du die Kaffeemehlmenge (<strong>Input</strong>) und die fertige Espressomenge (<strong>Output</strong>) exakt wiegst, hast du die volle Kontrolle und erzielst reproduzierbare Ergebnisse.</p>`,
+      key: 'Ohne Waage stellst du die Mühle nach Gefühl ein – mit Waage nach Daten.' }
+  ],
+  tools: ['troubleshooter'],
+  quiz: [
+    { q: 'Welche Brühtemperatur soll direkt am Kaffeemehl anliegen?',
+      o: ['85–88 °C', '92–93,5 °C', '96–98 °C', '100 °C'], c: 1,
+      e: 'Das Handbuch nennt 92 bis 93,5 °C. Deshalb wird die gesamte Kette vorgeheizt – kaltes Metall würde die Temperatur drücken und den Espresso sauer machen.' },
+    { q: 'Wozu dient das „Flushen“ kurz vor dem Einspannen?',
+      o: ['Reinigt die Dusche von Kaffeeresten und stabilisiert die Wassertemperatur', 'Es entkalkt die Maschine', 'Es wärmt die Milch vor', 'Es entfernt CO₂ aus dem Kaffeemehl'], c: 0,
+      e: 'Flushen hat einen doppelten Zweck: Alte Kaffeereste werden aus der Dusche gespült und das Wasser wird auf das ideale Temperaturniveau gebracht.' },
+    { q: 'Dein Shot (18 g → 36 g) ist nach 17 s fertig und schmeckt sauer. Was tust du?',
+      o: ['Mahlgrad feiner stellen', 'Mahlgrad gröber stellen', 'Deutlich fester tampern', 'Mehr Kaffeemehl einfüllen und gröber mahlen'], c: 0,
+      e: 'Zu schnell + sauer = Unterextraktion. Der Mahlgrad ist zu grob, das Wasser findet zu wenig Widerstand und löst zu wenige Aromen. Feiner mahlen erhöht Widerstand und Kontaktzeit.',
+      w: { 1: 'Gröber würde den Durchlauf noch weiter beschleunigen – der Espresso wird noch saurer.', 2: 'Tampern ist keine Stellschraube für den Geschmack: Entscheidend ist ein ebener, wiederholbarer Druck. Gesteuert wird über den Mahlgrad.', 3: 'Zwei Variablen gleichzeitig zu ändern verwischt die Ursache – und gröber geht in die falsche Richtung.' } },
+    { q: 'Ein Shot braucht 44 s und schmeckt bitter-trocken. Diagnose?',
+      o: ['Überextraktion – Mahlgrad gröber', 'Unterextraktion – Mahlgrad feiner', 'Bohnen zu frisch', 'Tassen nicht vorgewärmt'], c: 0,
+      e: 'Zu fein gemahlen hält das Wasser zu lange im Kaffeemehl. Es löst unerwünschte, bittere Stoffe. Gröber mahlen verringert den Widerstand.',
+      w: { 1: 'Feiner würde den Durchlauf noch weiter verlangsamen und die Bitterkeit verstärken.' } },
+    { q: 'Warum ist eine Waage mit 0,1-g-Schritten so wichtig?',
+      o: ['Nur exaktes Wiegen von Input und Output macht Ergebnisse reproduzierbar', 'Sie ersetzt die Einstellung der Mühle', 'Sie misst die Brühtemperatur', 'Sie ist nur für Latte Art relevant'], c: 0,
+      e: 'Input (Kaffeemehl) und Output (Espresso) exakt zu kennen, gibt dir die Kontrolle über den Prozess. Erst dann siehst du, was eine Mahlgradänderung wirklich bewirkt.' }
+  ]
+},
+{
+  id: 'm3', m: 'Mano · Teil 1', title: 'Rezept, Puck & Bezug', short: 'Rezept & Bezug',
+  intro: 'Die beste Bohne und die teuerste Maschine sind wertlos ohne die konsistente Hand des Baristas.',
+  goals: ['Nach einem Brührezept arbeiten', 'Channeling durch Leveln & Tampern verhindern', 'Einen Bezug bewerten'],
+  lessons: [
+    { t: 'Brührezept statt Bauchgefühl',
+      b: `<p>Die <strong>Brew Ratio</strong> setzt trockenes Kaffeemehl ins Verhältnis zum flüssigen Espresso. Empfehlenswert für Espresso: <strong>1:2 bis 1:3</strong>.</p>
+          <div class="flex items-center gap-3 rounded-xl bg-paper border border-sand p-4"><span class="font-display text-3xl text-bean">18 g</span><span class="text-caramel text-xl">→</span><span class="font-display text-3xl text-bean">36 g</span><span class="ml-auto rounded-full bg-crema px-3 py-1 text-xs font-semibold">1 : 2</span></div>`,
+      key: 'Wir arbeiten nicht nach Gefühl, sondern nach Rezept.' },
+    { t: 'Leveln gegen Channeling',
+      b: `<p>Nach dem Mahlen muss das Kaffeemehl absolut gleichmäßig verteilt werden. Hügel oder Verdichtungen führen zu <strong>Channeling</strong>: Das Wasser nimmt den Weg des geringsten Widerstands, rauscht durch lockere Stellen und extrahiert die dichten kaum.</p>
+          <p>Ergebnis: eine unkontrollierte Mischung aus <strong>unter- und überextrahiertem</strong> Kaffee. Abhilfe: sanftes Schwenken des Siebträgers oder ein Verteilwerkzeug.</p>` },
+    { t: 'Tampern: eben & wiederholbar',
+      b: `<p>Zwei goldene Regeln: <strong>eben</strong> und mit <strong>gleichmäßigem Druck</strong>. Ein schiefer Puck verursacht ebenso Channeling wie ein schlecht verteilter.</p>
+          <p>Richtwert: <strong>ca. 15–20 kg</strong> Anpressdruck.</p>`,
+      key: 'Wichtiger als die exakte Kraft ist die Wiederholbarkeit bei jedem Bezug.' },
+    { t: 'Der Bezug: Zahlen',
+      b: `<p>Siebträger einspannen, Tasse auf die Waage, dann <strong>Bezug und Zeitmessung exakt gleichzeitig</strong> starten.</p>
+          <p>Für 18 g → 36 g ist das Ziel eine Durchlaufzeit von <strong>25 bis 35 Sekunden</strong>. Sie ist dein wichtigster Indikator, ob der Mahlgrad stimmt.</p>` },
+    { t: 'Der Bezug: Sinne',
+      b: `<ul><li>Der Fluss beginnt nach einigen Sekunden und ist auf beiden Ausläufen <strong>gleichmäßig</strong>.</li><li>Konsistenz: <strong>sirupartig</strong>, wie warmer Honig.</li><li>Farbe <strong>haselnussbraun</strong>, stabile, feinporige Crema.</li></ul>
+          <p>Die ersten Tropfen sind intensiv, das Ende wird wässriger. Darum: <strong>vor dem ersten Schluck kurz umrühren</strong> – so verbinden sich die Phasen zu einem balancierten Geschmack.</p>` }
+  ],
+  tools: ['ratio'],
+  quiz: [
+    { q: 'Du dosierst 18 g Kaffeemehl und arbeitest mit Ratio 1:2. Wie viel Espresso soll in der Tasse landen?',
+      o: ['18 g', '27 g', '36 g', '54 g'], c: 2,
+      e: '1:2 bedeutet: doppelt so viel Espresso wie Kaffeemehl. 18 g × 2 = 36 g.',
+      w: { 1: '27 g entspräche 1:1,5 – konzentrierter als der Kursrichtwert.', 3: '54 g entspräche 1:3 – die Obergrenze des Richtwerts, nicht 1:2.' } },
+    { q: 'Was beschreibt „Channeling“?',
+      o: ['Wasser fließt durch lockere Stellen – Mischung aus unter- und überextrahiertem Kaffee', 'Ein besonders gleichmäßiger Fluss aus beiden Ausläufen', 'Das Spülen der Brühgruppe vor dem Bezug', 'Das Eingießen des Milchschaums'], c: 0,
+      e: 'Ungleichmäßig verteiltes oder schief getampertes Kaffeemehl lässt das Wasser den Weg des geringsten Widerstands nehmen. Ein Teil wird überextrahiert, ein Teil kaum – sauer und bitter zugleich.' },
+    { q: 'Was ist beim Tampern wichtiger als die exakte Kraft von 15–20 kg?',
+      o: ['Eben tampern und den Druck bei jedem Bezug gleich halten', 'So fest wie möglich drücken', 'Mehrmals hintereinander tampern', 'Den Puck nach dem Tampern leicht anheben'], c: 0,
+      e: 'Ein ebener Puck verhindert Channeling, ein wiederholbarer Druck macht Ergebnisse vergleichbar. Die Kraft ist nur ein Richtwert.' },
+    { q: 'Welcher Bezug liegt im Ziel?',
+      o: ['18 g → 36 g in 30 s, honigartiger Fluss, haselnussbraune Crema', '18 g → 36 g in 15 s, hell und wässrig', '18 g → 36 g in 50 s, tropfend und sehr dunkel', '18 g → 60 g in 30 s'], c: 0,
+      e: 'Zeit (25–35 s), Ratio (1:2) und Optik (sirupartig, haselnussbraun) passen zusammen. Die anderen Bezüge sind zu schnell, zu langsam oder außerhalb der Ratio.',
+      w: { 1: '15 s ist zu schnell → Unterextraktion, der Espresso wird sauer.', 2: '50 s ist zu langsam → Überextraktion, der Espresso wird bitter.', 3: '18 g → 60 g entspricht über 1:3 – zu viel Wasser, der Espresso wird dünn.' } },
+    { q: 'Warum rührst du den Espresso vor dem ersten Schluck kurz um?',
+      o: ['Die intensiven ersten und wässrigen späten Phasen mischen sich zu einem balancierten Geschmack', 'Damit er schneller abkühlt', 'Damit die Crema verschwindet', 'Um Zucker besser zu lösen'], c: 0,
+      e: 'Ein Espresso extrahiert nicht gleichmäßig: Anfangs sirupartig und intensiv, am Ende wässriger. Umrühren verbindet beides zu einem harmonischen Ganzen.' }
+  ]
+},
+{
+  id: 'm4', m: 'Mano · Teil 2', title: 'Milchschaum & Latte Art', short: 'Milch & Latte Art',
+  intro: 'Die samtige Krone deines Espressos – sichtbarer Beweis für Sorgfalt und Können.',
+  goals: ['Microfoam erzeugen (Ziehen & Rollen)', 'Klassische Milchgetränke zubereiten', 'Ein Herz gießen'],
+  lessons: [
+    { t: 'Microfoam statt Bauschaum',
+      b: `<p>Vergiss steifen Bauschaum. Ziel ist <strong>Microfoam</strong>: ein samtig-feiner, glänzender Schaum, der sich mit dem Espresso <strong>verbindet</strong>, statt auf ihm zu sitzen. Er trägt die Aromen und sorgt für ein unvergleichliches Mundgefühl – und ist die Grundlage jeder Latte Art.</p>` },
+    { t: 'Die Wissenschaft der Milch',
+      b: `<div class="grid sm:grid-cols-2 gap-3">
+            <div class="rounded-xl border border-sand p-4 bg-paper"><p class="label">Proteine = Gerüst</p><p class="mt-1 text-sm">Beim Erhitzen und Einbringen von Luft umschließen sie die Luftbläschen und bilden eine stabile Struktur.</p></div>
+            <div class="rounded-xl border border-sand p-4 bg-paper"><p class="label">Fett = seidiger Mörtel</p><p class="mt-1 text-sm">Sorgt für Textur, vollmundigen Geschmack und eine seidige Konsistenz.</p></div>
+          </div>`,
+      key: 'Ein ausgewogenes Verhältnis von Eiweiß und Fett ergibt die ideale Konsistenz für Cappuccino, Flat White und Latte Art.' },
+    { t: 'Vorbereitung & Position',
+      b: `<ol><li><strong>Kalte Milch</strong> in ein <strong>gekühltes</strong> Kännchen füllen – Füllhöhe knapp unterhalb des Ausgusses.</li>
+          <li>Dampflanze <strong>leicht schräg</strong> eintauchen, Düse <strong>knapp unter der Oberfläche</strong>.</li></ol>` },
+    { t: 'Ziehen → Rollen',
+      b: `<p><strong>Ziehphase:</strong> Ventil vollständig öffnen. Ein leises Zischen zeigt, dass Luft eingezogen wird. Einziges Ziel: <strong>Volumen um ca. 20–30 %</strong> vergrößern. Aufhören, sobald das erreicht ist oder das Kännchen <strong>handwarm</strong> wird.</p>
+          <p><strong>Rollphase:</strong> Lanze tiefer eintauchen, sodass ein <strong>Strudel</strong> entsteht. Große Blasen werden zerkleinert – der feine Microfoam entsteht.</p>`,
+      key: 'Zischen = Volumen. Strudel = Textur.' },
+    { t: 'Temperatur & Nachbereitung',
+      b: `<p>Halte das Kännchen in der <strong>Handfläche</strong>, nicht am Henkel – deine Hand ist der beste Temperatursensor. Ist es kaum noch zu halten (<strong>ca. 60–65 °C</strong>), Ventil sofort schließen.</p>
+          <p>Danach: Lanze sofort mit feuchtem Tuch abwischen und kurz abdampfen. Kännchen leicht schwenken, damit der Schaum glänzend bleibt.</p>` },
+    { t: 'Latte Art: das Herz',
+      b: `<ol><li>Frischer Espresso in der Cappuccino-Tasse, Kännchen schwenken.</li>
+          <li><strong>Leinwand:</strong> dünner Strahl aus <strong>10–15 cm</strong> Höhe in die Mitte, bis die Tasse halb bis zwei Drittel voll ist.</li>
+          <li><strong>Motiv:</strong> Ausguss auf <strong>1–2 cm</strong> an die Oberfläche, etwas schneller gießen – ein weißer Punkt erscheint.</li>
+          <li>Auf derselben Stelle weitergießen, bis sich ein Kreis bildet.</li>
+          <li>Fast voll: Kännchen anheben und mit dünnem Strahl <strong>durch die Mitte</strong> ziehen – das Herz entsteht.</li></ol>`,
+      key: 'Latte Art ist dein Diagnosewerkzeug: Gelingt das Herz, stimmen Extraktion und Microfoam.' }
+  ],
+  tools: ['milk', 'drinks'],
+  quiz: [
+    { q: 'Was ist das einzige Ziel der Ziehphase?',
+      o: ['Das Volumen um ca. 20–30 % vergrößern', 'Die Milch auf 65 °C bringen', 'Große Blasen zerkleinern', 'Die Dampflanze reinigen'], c: 0,
+      e: 'In der Ziehphase wird nur Luft eingezogen. Große Blasen zerkleinert erst die Rollphase, die Endtemperatur erreichst du ebenfalls dort.',
+      w: { 2: 'Das passiert in der Rollphase, wenn die Lanze tiefer sitzt und einen Strudel erzeugt.' } },
+    { q: 'Woran erkennst du, dass du das Dampfventil schließen musst?',
+      o: ['Das Kännchen ist in der Handfläche kaum noch zu halten (ca. 60–65 °C)', 'Der Schaum steht deutlich über dem Rand', 'Nach genau 10 Sekunden', 'Sobald das Zischen beginnt'], c: 0,
+      e: 'Die Hand ist dein Temperatursensor. Darüber hinaus verbrennt die Milch – deshalb hältst du das Kännchen auch nicht am Henkel.',
+      w: { 3: 'Das Zischen markiert den Beginn der Ziehphase – da bist du noch ganz am Anfang.' } },
+    { q: 'Welche Rolle spielen Proteine und Fett im Milchschaum?',
+      o: ['Proteine bilden das Gerüst, Fett sorgt für seidige Textur und Mundgefühl', 'Fett bildet das Gerüst, Proteine sorgen für Süße', 'Beide verhindern Schaumbildung', 'Nur das Fett ist relevant'], c: 0,
+      e: 'Proteine umschließen die Luftbläschen und stabilisieren den Schaum. Fett ist der „seidige Mörtel“ für Textur und Vollmundigkeit.' },
+    { q: 'Welcher Schaum passt zu einem Flat White?',
+      o: ['Sehr flüssig und seidig, mit geringem Volumen', 'Stabil und fest, um den Espresso zu tragen', 'Voluminös mit 3 cm Krone', 'Ungeschäumte kalte Milch'], c: 0,
+      e: 'Beim Flat White integriert sich der Schaum vollständig in den doppelten Espresso und bildet nur eine dünne, glänzende Schicht.',
+      w: { 1: 'Fester, tragender Schaum gehört zum Latte Macchiato.' } },
+    { q: 'Beim Herz-Gießen erscheint kein weißer Punkt auf der Crema. Was hast du wahrscheinlich vergessen?',
+      o: ['Den Ausguss für das Motiv auf ca. 1–2 cm an die Oberfläche zu führen', 'Die Milch kälter zu machen', 'Von Anfang an aus 30 cm Höhe zu gießen', 'Den Espresso vorher umzurühren'], c: 0,
+      e: 'Aus der Höhe sinkt die Milch unter die Crema (Leinwand). Erst wenn das Kännchen nah an die Oberfläche kommt, legt sich der Schaum obenauf und zeichnet.' }
+  ]
+},
+{
+  id: 'm5', m: 'Alle vier M', title: 'Workflow & Maschinenpflege', short: 'Workflow & Pflege',
+  intro: 'Alle vier M zusammen: ein sauberer Ablauf und eine konsequente Pflege-Routine machen gute Ergebnisse wiederholbar.',
+  goals: ['Den Workflow in der richtigen Reihenfolge beherrschen', 'Eine Pflege-Routine etablieren', 'Mit allen Sinnen arbeiten'],
+  lessons: [
+    { t: 'Der Workflow auf einen Blick',
+      b: `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            ${[['Miscela', 'Frische Espressoröstung'], ['Macchina', 'Vorheizen & flushen'], ['Macinacaffè', 'Mahlen & wiegen'], ['Mano', 'Leveln, tampern, beziehen, schäumen']].map(([a, b]) => `<div class="rounded-xl bg-paper border border-sand p-3"><p class="font-display text-bean">${a}</p><p class="text-xs mt-1 text-ink-soft">${b}</p></div>`).join('')}
+          </div>
+          <p>Jeder Fehler in einem frühen Schritt lässt sich später nicht mehr korrigieren. Übe die Reihenfolge unten im Workflow-Training.</p>` },
+    { t: 'Pflege-Routine',
+      b: `<ul><li><strong>Brühgruppe & Siebträger</strong> regelmäßig reinigen – Kaffeefette werden ranzig.</li>
+          <li><strong>Vor jedem Bezug flushen</strong> – reinigt die Dusche und stabilisiert die Temperatur.</li>
+          <li><strong>Dampflanze nach jedem Schäumen</strong> sofort abwischen und kurz abdampfen.</li></ul>`,
+      key: 'Sauberkeit ist kein Extra, sondern Teil der Rezeptur.' },
+    { t: 'Fehler systematisch lösen',
+      b: `<p>Wenn etwas nicht schmeckt: <strong>Erst die Ursache benennen</strong> (Zeit, Geschmack, Optik), dann <strong>nur eine Variable</strong> ändern und neu beziehen. Meist ist das der Mahlgrad.</p>
+          <p>Der Extraktions-Troubleshooter in Modul 2 hilft dir bei der Diagnose.</p>` },
+    { t: 'Mit allen Sinnen',
+      b: `<p>Die vier M beherrschen heißt: sich von starren Rezepten lösen und die Sinne nutzen.</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${[['Fühlen', 'die Temperatur der Milch'], ['Hören', 'das Zischen beim Schäumen'], ['Sehen', 'die Farbe der Crema'], ['Schmecken', 'Spezialitätenkaffee vs. Massenware']].map(([a, b]) => `<div class="rounded-xl bg-crema p-3"><p class="font-semibold text-bean text-sm">${a}</p><p class="text-xs mt-1">${b}</p></div>`).join('')}</div>`,
+      key: 'Experimentiere, vertraue deinem Gefühl und deinem Geschmack.' }
+  ],
+  tools: ['order', 'checklist'],
+  quiz: [
+    { q: 'Warum reinigst du die Dampflanze sofort nach dem Schäumen?',
+      o: ['Milchreste werden sofort entfernt – abwischen und kurz Dampf ablassen', 'Damit sie schneller abkühlt', 'Um Kalk zu lösen', 'Das ist nur einmal täglich nötig'], c: 0,
+      e: 'Direkt nach dem Schäumen mit feuchtem Tuch abwischen und kurz abdampfen – so entfernst du Milchreste außen und innen in der Düse.' },
+    { q: 'Warum werden Brühgruppe und Siebträger regelmäßig gereinigt?',
+      o: ['Kaffeefette und -öle werden ranzig und verfälschen jeden folgenden Espresso', 'Damit die Maschine glänzt', 'Um den Brühdruck zu erhöhen', 'Wegen des CO₂ in frischen Bohnen'], c: 0,
+      e: 'Fette und Öle aus dem Kaffee setzen sich ab, werden ranzig und beeinflussen den Geschmack jedes weiteren Shots negativ.' },
+    { q: 'Dein Espresso läuft heute schneller als gestern – bei gleicher Mühleneinstellung. Was ist dein erster Schritt?',
+      o: ['Mahlgrad leicht feiner stellen und nur diese eine Variable ändern', 'Dosis, Ratio und Mahlgrad gleichzeitig ändern', 'Die Bohnen sofort entsorgen', 'Deutlich fester tampern'], c: 0,
+      e: 'Schneller Durchlauf = zu wenig Widerstand. Der Mahlgrad ist der mächtigste Hebel. Ändere nur ihn, dann siehst du die Wirkung klar.',
+      w: { 1: 'Bei mehreren Änderungen gleichzeitig weißt du nicht, was gewirkt hat.', 3: 'Der Tamperdruck soll konstant bleiben – Konsistenz schlägt Kraft.' } },
+    { q: 'Warum hältst du das Milchkännchen in der Handfläche statt am Henkel?',
+      o: ['Die Hand dient als Temperatursensor', 'Weil der Henkel zu heiß wird', 'Damit der Strudel stärker wird', 'Aus rein optischen Gründen'], c: 0,
+      e: 'Über die Handfläche spürst du, wann das Kännchen kaum noch zu halten ist (ca. 60–65 °C) – der Moment, das Ventil zu schließen.' }
+  ]
+}
+];
+
+/* =========================================================
+   Werkzeuge
+   ========================================================= */
+const TOOLS = {};
+
+/* ---------- Frische-Check (Modul 1) ---------- */
+TOOLS.freshness = root => {
+  root.innerHTML = shell('fr', '2 · Üben · Werkzeug', 'Frische-Check', 'Trage das Röstdatum deiner Bohnen ein. Du siehst sofort, ob sie im optimalen Fenster liegen.');
+  const body = $('#fr-body', root);
+  const d = new Date(); d.setDate(d.getDate() - 12);
+  const iso = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+  body.innerHTML = `
+    <div class="card p-5 sm:p-6 grid md:grid-cols-[220px_1fr] gap-6 items-start">
+      <label class="block"><span class="label">Röstdatum</span><input type="date" id="fr-date" class="input mt-1.5" value="${iso(d)}" max="${iso(new Date())}"></label>
+      <div>
+        <div class="relative pt-7">
+          <div class="flex h-3 rounded-full overflow-hidden">
+            <div style="width:8.33%" class="bg-berry/50"></div>
+            <div style="width:58.33%" class="bg-sage/70"></div>
+            <div style="width:33.34%" class="bg-caramel/40"></div>
+          </div>
+          <div id="fr-marker" class="absolute top-0 -translate-x-1/2 transition-all duration-500 flex flex-col items-center" style="left:0">
+            <span id="fr-tag" class="text-xs font-semibold bg-bean text-paper rounded-full px-2 py-0.5 whitespace-nowrap"></span>
+            <span class="w-0.5 h-5 bg-bean"></span>
+          </div>
+        </div>
+        <div class="relative h-5 text-xs text-ink-soft mt-1">
+          <span class="absolute left-0">Röstung</span>
+          <span class="absolute" style="left:8.33%">1 Wo.</span>
+          <span class="absolute" style="left:33.3%">4 Wo.</span>
+          <span class="absolute -translate-x-full" style="left:66.7%">8 Wo.</span>
+          <span class="absolute right-0">12 Wo.</span>
+        </div>
+        <div id="fr-out" class="mt-4"></div>
+      </div>
+    </div>`;
+  const input = $('#fr-date', body);
+  function update() {
+    const out = $('#fr-out', body);
+    if (!input.value) { out.innerHTML = '<p class="text-sm text-ink-soft">Bitte ein Datum wählen.</p>'; return; }
+    const [y, m, dd] = input.value.split('-').map(Number);
+    const roast = new Date(y, m - 1, dd);
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const days = Math.round((today - roast) / 86400000);
+    let title, text, tone;
+    if (days < 0) { title = 'Datum liegt in der Zukunft'; text = 'Prüfe das Röstdatum auf der Packung.'; tone = 'ink'; }
+    else if (days < 7) { title = 'Zu frisch – noch ausgasen lassen'; text = `Noch ${7 - days} Tag(e) warten. Das eingeschlossene CO₂ würde die Extraktion stören – der Bezug sprudelt und wird unkontrolliert.`; tone = 'berry'; }
+    else if (days <= 56) { title = 'Im optimalen Fenster'; text = `Ideal für Espresso. Volles Aroma – verbrauche die Bohnen in den nächsten ${Math.max(0, Math.floor((56 - days) / 7))} Woche(n).`; tone = 'sage'; }
+    else { title = 'Aromen bauen ab'; text = 'Nach 8 Wochen verliert der Kaffee an Komplexität und Geschmackstiefe. Für den besten Espresso frische Bohnen nehmen.'; tone = 'caramel'; }
+    const pos = clamp(days, 0, 84) / 84 * 100;
+    $('#fr-marker', body).style.left = clamp(pos, 5, 95) + '%';
+    $('#fr-tag', body).textContent = days >= 0 ? `Tag ${days}` : '–';
+    out.innerHTML = `<div class="rounded-xl border-l-4 border-${tone} bg-paper p-4"><p class="font-display text-xl text-bean">${title}</p><p class="text-sm mt-1">${text}</p></div>`;
+  }
+  input.addEventListener('input', update);
+  update();
+};
+
+/* ---------- Extraktions-Troubleshooter (Modul 2) ---------- */
+TOOLS.troubleshooter = root => {
+  const SYM = [
+    { id: 'sour', l: 'Schmeckt sauer, spitz', h: 'Geschmack' },
+    { id: 'bitter', l: 'Schmeckt bitter, trocken', h: 'Geschmack' },
+    { id: 'fast', l: 'Durchlauf unter 25 s', h: 'Zeit' },
+    { id: 'slow', l: 'Durchlauf über 35 s', h: 'Zeit' },
+    { id: 'uneven', l: 'Fluss ungleichmäßig', h: 'Optik · Ausläufe laufen unterschiedlich' },
+    { id: 'sputter', l: 'Sprudelt, Bezug unruhig', h: 'Optik' },
+    { id: 'flat', l: 'Flach, aromaarm', h: 'Geschmack · kaum Tiefe' },
+    { id: 'cold', l: 'Sauer, obwohl die Zeit stimmt', h: 'Geschmack & Zeit' }
+  ];
+  root.innerHTML = shell('ts', '2 · Üben · Diagnose', 'Extraktions-Troubleshooter', 'Wähle aus, was du an deinem letzten Shot beobachtet hast – gern mehrere Symptome. Du siehst sofort, an welcher Stellschraube du drehen solltest und warum.');
+  const body = $('#ts-body', root);
+  body.innerHTML = `
+    <div class="grid lg:grid-cols-[1fr_1.25fr] gap-5">
+      <div class="card p-5 h-fit">
+        <p class="label mb-3">Was beobachtest du?</p>
+        <div class="grid sm:grid-cols-2 gap-2">${SYM.map(s => `<button type="button" class="sym-chip" aria-pressed="false" data-id="${s.id}"><span class="font-semibold block">${s.l}</span><span class="block text-xs opacity-70">${s.h}</span></button>`).join('')}</div>
+        <div id="ts-mini" class="lg:hidden mt-4" aria-hidden="true"></div>
+        <button type="button" id="ts-clear" class="btn btn-ghost mt-4">Auswahl zurücksetzen</button>
+      </div>
+      <div class="card p-5" id="ts-out" aria-live="polite"></div>
+    </div>`;
+  const sel = new Set();
+  $$('.sym-chip', body).forEach(b => b.addEventListener('click', () => {
+    const id = b.dataset.id;
+    sel.has(id) ? sel.delete(id) : sel.add(id);
+    b.setAttribute('aria-pressed', sel.has(id));
+    render();
+  }));
+  $('#ts-clear', body).addEventListener('click', () => { sel.clear(); $$('.sym-chip', body).forEach(b => b.setAttribute('aria-pressed', 'false')); render(); });
+
+  function diagnose() {
+    const has = id => sel.has(id);
+    const findings = [];
+    const mixed = (has('sour') && has('bitter')) || has('uneven') || (has('sour') && has('slow')) || (has('bitter') && has('fast')) || (has('fast') && has('slow'));
+    const wantFiner = has('fast') || (has('sour') && !has('cold'));
+    const wantCoarser = has('slow') || has('bitter');
+    let grind = 0;
+    if (!mixed) { if (wantFiner && !wantCoarser) grind = -1; if (wantCoarser && !wantFiner) grind = 1; }
+    const temp = has('cold');
+    let bean = null;
+    if (has('sputter')) bean = 'fresh';
+    if (has('flat')) bean = bean ? 'both' : 'old';
+    const score = (has('sour') ? -1 : 0) + (has('fast') ? -1 : 0) + (has('cold') ? -1 : 0) + (has('bitter') ? 1 : 0) + (has('slow') ? 1 : 0);
+
+    if (mixed) findings.push({ h: 'Channeling-Verdacht', t: 'Widersprüchliche Signale (z. B. sauer und bitter zugleich) oder ein ungleichmäßiger Fluss zeigen: Das Wasser schießt durch lockere Stellen. Ein Teil des Pucks wird überextrahiert, der Rest kaum. Am Mahlgrad zu drehen, löst das nicht.' });
+    if (grind === -1) findings.push({ h: 'Unterextraktion', t: 'Der Mahlgrad ist vermutlich zu grob. Das Wasser fließt mit zu wenig Widerstand durch das Kaffeemehl und kann nicht genügend Aromen lösen – der Espresso wird sauer.' });
+    if (grind === 1) findings.push({ h: 'Überextraktion', t: 'Der Mahlgrad ist vermutlich zu fein. Das Wasser wird zu lange im Kaffeemehl gehalten und löst unerwünschte, bittere Stoffe.' });
+    if (temp) findings.push({ h: 'Temperatur prüfen', t: 'Stimmt die Zeit, schmeckt es aber sauer, entzieht wahrscheinlich kaltes Metall dem Brühwasser Energie. Maschine, Siebträger, Brühgruppe und Tassen vorheizen und vor dem Bezug flushen – Ziel: 92–93,5 °C am Kaffeemehl.' });
+    if (bean === 'fresh' || bean === 'both') findings.push({ h: 'Bohnen zu frisch', t: 'Eingeschlossenes CO₂ stört die Extraktion und lässt den Bezug sprudeln. Bohnen mindestens eine Woche nach dem Röstdatum ausgasen lassen.' });
+    if (bean === 'old' || bean === 'both') findings.push({ h: 'Bohnen prüfen', t: 'Nach 4–8 Wochen bauen sich flüchtige Aromen ab. Auch eine helle Filterröstung bringt keinen runden Espresso. Röstdatum und Röstung checken.' });
+    if (!findings.length) findings.push({ h: 'Feinjustierung', t: 'Keine eindeutige Fehlerrichtung. Prüfe Zeit und Geschmack beim nächsten Bezug gezielt.' });
+
+    let title = 'Feinjustierung';
+    if (mixed) title = 'Ungleichmäßige Extraktion';
+    else if (score < 0) title = 'Unterextraktion';
+    else if (score > 0) title = 'Überextraktion';
+    else if (bean) title = 'Bohnenproblem';
+
+    let next;
+    if (bean === 'fresh' || bean === 'both') next = 'Bohnen erst ausgasen lassen (mind. 1 Woche nach Röstung), dann Mühle neu einstellen. Alles andere ist vorher Rätselraten.';
+    else if (bean === 'old') next = 'Frische Espressoröstung im 1–8-Wochen-Fenster verwenden und Mühle neu einstellen.';
+    else if (mixed) next = 'Nächsten Shot mit besonders sorgfältigem Leveln und ebenem, gleichmäßigem Tampern ziehen. Mahlgrad unverändert lassen.';
+    else if (temp) next = 'Komplette Kette vorheizen, Tassen vorwärmen, direkt vor dem Einspannen flushen – dann mit identischem Rezept erneut beziehen.';
+    else if (grind === -1) next = 'Mahlgrad eine Stufe feiner und erneut 18 g → 36 g ziehen. Ziel: 25–35 s.';
+    else if (grind === 1) next = 'Mahlgrad eine Stufe gröber und erneut 18 g → 36 g ziehen. Ziel: 25–35 s.';
+    else next = 'Rezept beibehalten und Zeit, Optik und Geschmack beim nächsten Bezug bewusst notieren.';
+
+    const dials = [
+      { n: 'Mahlgrad', act: grind !== 0 || mixed, v: grind === -1 ? '↓ feiner' : grind === 1 ? '↑ gröber' : mixed ? 'erst Puck prüfen' : 'halten' },
+      { n: 'Dosis', act: false, v: 'konstant (z. B. 18 g)' },
+      { n: 'Output / Ratio', act: false, v: grind === -1 ? 'halten · später ggf. etwas mehr' : grind === 1 ? 'halten · später ggf. etwas weniger' : 'halten (1:2–1:3)' },
+      { n: 'Temperatur', act: temp, v: temp ? 'vorheizen & flushen' : 'ok' },
+      { n: 'Puck', act: mixed, v: mixed ? 'leveln & eben tampern' : 'ok' },
+      { n: 'Bohnen', act: !!bean, v: bean === 'fresh' ? 'zu frisch' : bean === 'old' ? 'Röstdatum prüfen' : bean === 'both' ? 'Röstdatum prüfen' : 'ok' }
+    ];
+    return { findings, title, next, dials, score, mixed };
+  }
+
+  function render() {
+    const o = $('#ts-out', body);
+    if (!sel.size) {
+      $('#ts-mini', body).innerHTML = '';
+      o.innerHTML = `<div class="h-full min-h-[280px] grid place-items-center text-center px-6">
+        <div><svg viewBox="0 0 64 64" class="w-14 h-14 mx-auto text-caramel" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M14 26h32v12a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14z"/><path d="M46 30h4a6 6 0 0 1 0 12h-5"/><path d="M24 10c-2 3 2 5 0 9M32 8c-2 3 2 6 0 10"/></svg>
+        <p class="font-display text-xl text-bean mt-3">Wie lief dein letzter Shot?</p>
+        <p class="text-sm text-ink-soft mt-1">Wähle links mindestens ein Symptom.</p></div></div>`;
+      return;
+    }
+    const d = diagnose();
+    $('#ts-mini', body).innerHTML = `<a href="#" id="ts-jump" class="flex items-center justify-between gap-3 rounded-xl bg-bean text-paper px-4 py-3 text-sm"><span>Diagnose: <strong>${d.title}</strong></span><span>Ergebnis ↓</span></a>`;
+    $('#ts-jump', body).addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); o.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    const pos = 50 + clamp(d.score, -3, 3) * 14;
+    const markers = d.mixed
+      ? `<span class="absolute -top-1 w-1.5 h-5 rounded bg-bean" style="left:22%"></span><span class="absolute -top-1 w-1.5 h-5 rounded bg-bean" style="left:78%"></span><span class="absolute -top-1 h-5 border-t-2 border-dashed border-bean" style="left:23%;width:55%;top:6px"></span>`
+      : `<span class="absolute -top-1.5 w-4 h-6 -translate-x-1/2 rounded-md bg-bean border-2 border-paper shadow transition-all duration-500" style="left:${pos}%"></span>`;
+    const puck = `<svg viewBox="0 0 160 70" class="w-full max-w-[220px]" aria-hidden="true">
+        <rect x="10" y="20" width="140" height="34" rx="6" fill="#5A3A26"/>
+        ${d.mixed ? '<path d="M62 20 C70 32 58 42 66 54" stroke="#E6DACB" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M66 6v10M58 8l8 8 8-8" stroke="#6B7580" stroke-width="2" fill="none"/>' : [30, 55, 80, 105, 130].map(x => `<path d="M${x} 6v10M${x - 5} 11l5 5 5-5" stroke="#6B7580" stroke-width="2" fill="none"/>`).join('')}
+        <text x="80" y="66" text-anchor="middle" font-size="9" fill="#6B7580">${d.mixed ? 'Wasser sucht sich einen Kanal' : 'Wasser fließt gleichmäßig durch den Puck'}</text>
+      </svg>`;
+    o.innerHTML = `
+      <div class="flex items-start justify-between gap-4">
+        <div><p class="label">Diagnose</p><h3 class="font-display text-2xl text-bean mt-1">${d.title}</h3></div>
+        <div class="hidden sm:block">${puck}</div>
+      </div>
+      <div class="mt-4">
+        <div class="relative">
+          <div class="h-3 rounded-full" style="background:linear-gradient(90deg,#D4B05A 0%,#EBE2CF 36%,#6F7F5E 50%,#EBE2CF 64%,#3B2418 100%)"></div>
+          ${markers}
+        </div>
+        <div class="flex justify-between text-xs text-ink-soft mt-2"><span>Unter · sauer</span><span>Ideal</span><span>Über · bitter</span></div>
+      </div>
+      <div class="mt-5 space-y-2.5">${d.findings.map(f => `<div class="rounded-xl bg-crema/70 p-3.5 text-sm"><p class="font-semibold text-bean">${f.h}</p><p class="mt-1">${f.t}</p></div>`).join('')}</div>
+      <p class="label mt-6 mb-2">Stellschrauben</p>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${d.dials.map(x => `
+        <div class="rounded-xl p-3 border ${x.act ? 'border-caramel bg-caramel/10' : 'border-sand bg-paper'}">
+          <p class="text-xs uppercase tracking-wider text-ink-soft font-semibold">${x.n}</p>
+          <p class="mt-1 text-sm font-semibold ${x.act ? 'text-roast' : 'text-ink'}">${x.v}</p>
+        </div>`).join('')}</div>
+      <div class="mt-5 rounded-xl border-l-4 border-caramel bg-paper p-4 text-sm">
+        <p class="font-semibold text-bean">Dein nächster Schritt</p><p class="mt-1">${d.next}</p>
+        <p class="mt-2 text-xs text-ink-soft">Ändere immer nur eine Variable pro Testbezug – sonst weißt du nicht, was gewirkt hat.</p>
+      </div>`;
+  }
+  render();
+};
+
+/* ---------- Brühraten-Rechner (Modul 3) ---------- */
+TOOLS.ratio = root => {
+  let dose = 18, ratio = 2, time = 30, running = false, t0 = 0, timerId = null;
+  root.innerHTML = shell('rt', '2 · Üben · Rechner', 'Brühraten- & Rezeptur-Rechner', 'Stelle Dosis und Ratio ein – oder ziehe direkt am Output, dann wird die Ratio berechnet. Mit dem Shot-Timer misst du deine Durchlaufzeit an der Maschine.');
+  const body = $('#rt-body', root);
+  body.innerHTML = `
+    <div class="grid lg:grid-cols-[1.25fr_1fr] gap-5">
+      <div class="card p-5 sm:p-6 space-y-7">
+        <div>
+          <div class="flex justify-between items-baseline"><label for="rt-dose" class="label">Dosis · Input</label><span class="font-display text-2xl text-bean"><span id="rt-dose-v"></span> g</span></div>
+          <input type="range" id="rt-dose" min="7" max="24" step="0.5" class="mt-3">
+        </div>
+        <div>
+          <div class="flex justify-between items-baseline"><label for="rt-ratio" class="label">Brew Ratio</label><span class="font-display text-2xl text-bean">1 : <span id="rt-ratio-v"></span></span></div>
+          <input type="range" id="rt-ratio" min="1.5" max="3.5" step="0.1" class="mt-3">
+          <div class="flex flex-wrap gap-2 mt-3">${[2, 2.2, 2.5, 3].map(r => `<button type="button" class="preset" data-r="${r}">1:${fmt(r)}</button>`).join('')}</div>
+        </div>
+        <div>
+          <div class="flex justify-between items-baseline"><label for="rt-yield" class="label">Output · Espresso in der Tasse</label><span class="font-display text-2xl text-bean"><span id="rt-yield-v"></span> g</span></div>
+          <input type="range" id="rt-yield" min="10" max="84" step="0.5" class="mt-3">
+        </div>
+        <div class="pt-5 border-t border-sand">
+          <div class="flex justify-between items-baseline"><label for="rt-time" class="label">Durchlaufzeit</label><span class="font-display text-2xl text-bean"><span id="rt-time-v"></span> s</span></div>
+          <input type="range" id="rt-time" min="10" max="55" step="1" class="mt-3">
+          <div class="mt-4 flex items-center gap-3">
+            <button type="button" id="rt-timer" class="btn btn-accent">Shot-Timer starten</button>
+            <span id="rt-clock" class="font-display text-2xl tabular-nums text-bean">0,0 s</span>
+          </div>
+          <p class="text-xs text-ink-soft mt-2">Starte den Timer exakt mit dem Bezug, stoppe ihn bei Erreichen des Ziel-Outputs.</p>
+        </div>
+      </div>
+      <div class="card p-5 sm:p-6 flex flex-col items-center text-center">
+        <p class="label">Dein Rezept</p>
+        <p class="font-display text-3xl text-bean mt-2"><span id="rt-sum-in"></span> g → <span id="rt-sum-out"></span> g</p>
+        <svg viewBox="0 0 200 170" class="w-48 sm:w-56 mt-3" aria-hidden="true">
+          <defs><clipPath id="cupClip"><path d="M40 40 H160 L151 128 Q148 145 131 145 H69 Q52 145 49 128 Z"/></clipPath></defs>
+          <ellipse cx="100" cy="153" rx="82" ry="9" fill="#E6DACB"/>
+          <path d="M157 62 C188 62 188 108 151 110" stroke="#2A1E17" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M40 40 H160 L151 128 Q148 145 131 145 H69 Q52 145 49 128 Z" fill="#FBF8F4"/>
+          <g clip-path="url(#cupClip)">
+            <rect id="cup-liquid" x="30" width="140" y="145" height="0" fill="#3B2418" style="transition:all .5s ease"/>
+            <rect id="cup-crema" x="30" width="140" y="145" height="8" fill="#B07A4A" style="transition:all .5s ease"/>
+          </g>
+          <path d="M40 40 H160 L151 128 Q148 145 131 145 H69 Q52 145 49 128 Z" fill="none" stroke="#2A1E17" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        <div id="rt-ratio-note" class="mt-3 text-sm w-full"></div>
+        <div id="rt-verdict" class="mt-3 w-full" aria-live="polite"></div>
+      </div>
+    </div>`;
+  const elDose = $('#rt-dose', body), elRatio = $('#rt-ratio', body), elYield = $('#rt-yield', body), elTime = $('#rt-time', body);
+  function sync(src) {
+    if (src !== 'dose') elDose.value = dose;
+    if (src !== 'ratio') elRatio.value = ratio;
+    const y = dose * ratio;
+    if (src !== 'yield') elYield.value = Math.round(y * 2) / 2;
+    if (src !== 'time') elTime.value = time;
+    [elDose, elRatio, elYield, elTime].forEach(fillRange);
+    $('#rt-dose-v', body).textContent = fmt(dose);
+    $('#rt-ratio-v', body).textContent = fmt(ratio, 2);
+    $('#rt-yield-v', body).textContent = fmt(y);
+    $('#rt-time-v', body).textContent = time;
+    $('#rt-sum-in', body).textContent = fmt(dose);
+    $('#rt-sum-out', body).textContent = fmt(y);
+    $$('.preset', body).forEach(p => p.setAttribute('aria-pressed', Math.abs(+p.dataset.r - ratio) < 0.001));
+    const h = clamp(y / 84, 0, 1) * 105;
+    const top = 145 - h;
+    $('#cup-liquid', body).setAttribute('y', top);
+    $('#cup-liquid', body).setAttribute('height', h);
+    $('#cup-crema', body).setAttribute('y', top);
+    let note;
+    if (ratio < 2) note = `<span class="text-roast font-semibold">Konzentrierter als der Kursrichtwert</span> – Richtung Ristretto.`;
+    else if (ratio > 3) note = `<span class="text-berry font-semibold">Länger als 1:3</span> – der Espresso wird dünn und wässrig.`;
+    else note = `<span class="text-sage font-semibold">Im Kursrichtwert 1:2 bis 1:3.</span>`;
+    $('#rt-ratio-note', body).innerHTML = note;
+    let v;
+    if (time < 25) v = { c: 'berry', t: 'Zu schnell', d: 'Unterextraktion → sauer. Mahlgrad feiner stellen, um den Widerstand zu erhöhen.' };
+    else if (time <= 35) v = { c: 'sage', t: 'Im Ziel', d: '25–35 s – jetzt zählen Optik (honigartig, haselnussbraun) und Geschmack. Vor dem Trinken kurz umrühren.' };
+    else v = { c: 'berry', t: 'Zu langsam', d: 'Überextraktion → bitter. Mahlgrad gröber stellen, um den Widerstand zu verringern.' };
+    $('#rt-verdict', body).innerHTML = `<div class="rounded-xl border-l-4 border-${v.c} bg-paper p-4 text-left"><p class="font-semibold text-bean">${time} s · ${v.t}</p><p class="text-sm mt-1">${v.d}</p></div>`;
+  }
+  elDose.addEventListener('input', () => { dose = +elDose.value; sync('dose'); });
+  elRatio.addEventListener('input', () => { ratio = +elRatio.value; sync('ratio'); });
+  elYield.addEventListener('input', () => { ratio = clamp(+elYield.value / dose, 0.5, 6); ratio = Math.round(ratio * 100) / 100; elRatio.value = ratio; sync('yield'); });
+  elTime.addEventListener('input', () => { time = +elTime.value; sync('time'); });
+  $$('.preset', body).forEach(p => p.addEventListener('click', () => { ratio = +p.dataset.r; sync(); }));
+  const btn = $('#rt-timer', body), clock = $('#rt-clock', body);
+  btn.addEventListener('click', () => {
+    if (!running) {
+      running = true; t0 = performance.now();
+      btn.textContent = 'Stopp'; btn.classList.add('pulse-ring');
+      timerId = trackTimer(setInterval(() => { clock.textContent = fmt((performance.now() - t0) / 1000) + ' s'; }, 100));
+    } else {
+      running = false; clearInterval(timerId); btn.classList.remove('pulse-ring');
+      const s = (performance.now() - t0) / 1000;
+      clock.textContent = fmt(s) + ' s';
+      time = clamp(Math.round(s), 10, 55);
+      btn.textContent = 'Neu messen';
+      sync();
+    }
+  });
+  sync();
+};
+
+/* ---------- Milchtextur-Simulator (Modul 4) ---------- */
+TOOLS.milk = root => {
+  root.innerHTML = shell('mk', '2 · Üben · Simulation', 'Milchtextur-Simulator', 'Steuere beide Phasen selbst: Starte das Aufschäumen, wechsle rechtzeitig von der Zieh- in die Rollphase und schließe das Ventil, sobald das Kännchen kaum noch zu halten ist.');
+  const body = $('#mk-body', root);
+  body.innerHTML = `
+    <div class="grid lg:grid-cols-[1.2fr_1fr] gap-5">
+      <div class="card p-4 sm:p-6">
+        <ol class="grid grid-cols-4 gap-1.5 text-center" id="mk-phases">
+          ${['Vorbereitung', 'Ziehphase', 'Rollphase', 'Stopp'].map((p, i) => `<li data-i="${i}" class="rounded-lg px-1 py-2 text-xs font-semibold bg-crema text-ink-soft transition">${p}</li>`).join('')}
+        </ol>
+        <div id="mk-hint" class="mt-3 rounded-xl bg-paper border border-sand p-3 text-sm min-h-[68px]" aria-live="polite"></div>
+        <div class="mt-3 flex items-end justify-center gap-4">
+          <svg viewBox="0 0 200 220" class="w-40 sm:w-52" aria-hidden="true">
+            <defs><clipPath id="pitcherClip"><path d="M52 50 L148 50 L160 204 Q160 212 152 212 L48 212 Q40 212 40 204 Z"/></clipPath></defs>
+            <path d="M48 82 C16 88 16 160 44 170" stroke="#6B7580" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <path d="M52 50 L148 50 L160 204 Q160 212 152 212 L48 212 Q40 212 40 204 Z" fill="#EEF0F1"/>
+            <g clip-path="url(#pitcherClip)">
+              <rect id="mk-milk" x="30" width="140" fill="#FFFFFF"/>
+              <rect id="mk-foam" x="30" width="140" fill="#F1E9DD"/>
+              <g id="mk-swirl" style="display:none"><ellipse class="swirl" cx="100" cy="168" rx="34" ry="12" fill="none" stroke="#D9CBB8" stroke-width="2.5" stroke-dasharray="20 14"/></g>
+              <g id="mk-bubbles" style="display:none"></g>
+            </g>
+            <path d="M52 50 L148 50 L160 204 Q160 212 152 212 L48 212 Q40 212 40 204 Z" fill="none" stroke="#3D4852" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M148 50 L172 38" stroke="#3D4852" stroke-width="4" stroke-linecap="round"/>
+            <line id="mk-wand" x1="128" y1="0" x2="112" y2="40" stroke="#2A1E17" stroke-width="6" stroke-linecap="round" style="transition:all .4s ease"/>
+          </svg>
+          <div class="flex flex-col items-start pr-10">
+            <div class="relative w-6 h-44">
+              <div class="absolute inset-0 rounded-full bg-sand overflow-hidden">
+                <div id="mk-thermo" class="absolute bottom-0 left-0 right-0 bg-caramel transition-all duration-100" style="height:0"></div>
+              </div>
+              <div class="absolute -left-1.5 -right-1.5 border-y-2 border-bean z-10" style="bottom:75%;height:6.25%"></div>
+              <span class="absolute left-full ml-2.5 text-xs font-semibold text-bean whitespace-nowrap" style="bottom:calc(75% - 6px)">60–65 °C</span>
+            </div>
+            <span class="text-xs text-ink-soft mt-1">0–80 °C</span>
+          </div>
+        </div>
+        <div class="mt-3 grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-xl bg-paper border border-sand p-2"><p class="text-xs uppercase tracking-wider text-ink-soft font-semibold">Hand</p><p id="mk-feel" class="text-sm font-semibold text-bean mt-0.5">kalt</p></div>
+          <div class="rounded-xl bg-paper border border-sand p-2 mk-num"><p class="text-xs uppercase tracking-wider text-ink-soft font-semibold">Temp.</p><p id="mk-temp" class="text-sm font-semibold text-bean mt-0.5 tabular-nums">6 °C</p></div>
+          <div class="rounded-xl bg-paper border border-sand p-2 mk-num"><p class="text-xs uppercase tracking-wider text-ink-soft font-semibold">Volumen</p><p id="mk-vol" class="text-sm font-semibold text-bean mt-0.5 tabular-nums">+0 %</p></div>
+        </div>
+        <div class="mt-3 grid grid-cols-3 gap-2">
+          <button type="button" id="mk-start" class="btn btn-primary min-h-[52px] px-2 leading-tight">Ventil öffnen</button>
+          <button type="button" id="mk-roll" class="btn btn-accent min-h-[52px] px-2 leading-tight" disabled>Rollphase</button>
+          <button type="button" id="mk-stop" class="btn btn-ghost min-h-[52px] px-2 leading-tight" disabled>Ventil schließen</button>
+        </div>
+      </div>
+      <div class="card p-5 sm:p-6 flex flex-col">
+        <label class="flex items-start gap-3 text-sm cursor-pointer select-none">
+          <input type="checkbox" id="mk-guided" checked class="mt-0.5 w-5 h-5 accent-[#5A3A26] shrink-0">
+          <span><strong class="text-bean">Geführter Modus</strong><span class="block text-ink-soft">Mit Zahlen und Tipps. Ohne Haken arbeitest du nur nach dem Gefühl in der Hand.</span></span>
+        </label>
+        <div id="mk-result" class="mt-5"></div>
+      </div>
+    </div>`;
+  let temp = 6, vol = 0, phase = 'idle', volAtSwitch = null, iv = null;
+  const placeholder = '<p class="text-sm text-ink-soft">Dein Ergebnis erscheint hier, sobald du das Ventil schließt: Luftmenge, Temperatur und das passende Getränk.</p>';
+  $('#mk-result', body).innerHTML = placeholder;
+  const guided = () => $('#mk-guided', body).checked;
+  const feel = t => t < 20 ? 'kalt' : t < 32 ? 'kühl' : t < 42 ? 'handwarm' : t < 55 ? 'warm' : t <= 66 ? 'kaum zu halten' : 'zu heiß!';
+  function draw() {
+    const base = 100, foamH = clamp(base * vol / 100, 0, 62);
+    const surface = 212 - base - foamH;
+    $('#mk-milk', body).setAttribute('y', 212 - base); $('#mk-milk', body).setAttribute('height', base);
+    $('#mk-foam', body).setAttribute('y', surface); $('#mk-foam', body).setAttribute('height', foamH + 1);
+    const wand = $('#mk-wand', body);
+    if (phase === 'zieh') { wand.setAttribute('x2', 112); wand.setAttribute('y2', surface + 6); }
+    else if (phase === 'roll') { wand.setAttribute('x2', 124); wand.setAttribute('y2', surface + 40); }
+    else { wand.setAttribute('x2', 112); wand.setAttribute('y2', 24); }
+    const bub = $('#mk-bubbles', body);
+    bub.style.display = phase === 'zieh' ? '' : 'none';
+    if (phase === 'zieh') bub.innerHTML = [0, 1, 2, 3].map(i => `<circle class="bubble" cx="${104 + i * 5}" cy="${surface + 6}" r="${1.6 + (i % 2)}" fill="#FFFFFF" stroke="#D9CBB8" style="animation-delay:${i * .2}s"/>`).join('');
+    $('#mk-swirl', body).style.display = phase === 'roll' ? '' : 'none';
+    $('#mk-thermo', body).style.height = clamp(temp / 80 * 100, 0, 100) + '%';
+    $('#mk-feel', body).textContent = feel(temp);
+    $('#mk-temp', body).textContent = Math.round(temp) + ' °C';
+    $('#mk-vol', body).textContent = '+' + Math.round(vol) + ' %';
+    $$('.mk-num', body).forEach(e => e.style.visibility = guided() || phase === 'done' ? 'visible' : 'hidden');
+    const pi = { idle: 0, zieh: 1, roll: 2, done: 3 }[phase];
+    $$('#mk-phases li', body).forEach(li => {
+      const on = +li.dataset.i === pi;
+      li.className = `rounded-lg px-1 py-2 text-xs font-semibold transition ${on ? 'bg-bean text-paper' : +li.dataset.i < pi ? 'bg-sage/20 text-bean' : 'bg-crema text-ink-soft'}`;
+    });
+    let hint;
+    if (phase === 'idle') hint = '<strong>Vorbereitung:</strong> Kalte Milch in ein gekühltes Kännchen, Füllhöhe knapp unter dem Ausguss. Lanze leicht schräg, Düse knapp unter der Oberfläche. Kännchen in der Handfläche halten.';
+    else if (phase === 'zieh') hint = guided() ? (temp < 30 ? '<strong>Tsss …</strong> Ein leises Zischen: Luft wird eingezogen, das Volumen wächst.' : '<strong>Achte auf deine Hand:</strong> Wie warm ist das Kännchen? Und wie viel Volumen hast du schon gewonnen?') : '<strong>Tsss …</strong> Achte auf das Gefühl in der Hand.';
+    else if (phase === 'roll') hint = guided() ? (temp < 55 ? '<strong>Strudel:</strong> Die Lanze sitzt tiefer, die Milch dreht sich. Große Blasen werden zerkleinert – Microfoam entsteht.' : '<strong>Spür nach:</strong> Kannst du das Kännchen noch gut halten?') : '<strong>Strudel …</strong> Wann ist das Kännchen kaum noch zu halten?';
+    else hint = '<strong>Nachbereitung:</strong> Lanze sofort feucht abwischen, kurz abdampfen. Kännchen schwenken, damit der Schaum glänzend bleibt.';
+    $('#mk-hint', body).innerHTML = hint;
+    $('#mk-start', body).disabled = phase === 'zieh' || phase === 'roll';
+    $('#mk-start', body).textContent = phase === 'done' ? 'Nochmal' : 'Ventil öffnen';
+    $('#mk-roll', body).disabled = phase !== 'zieh';
+    $('#mk-stop', body).disabled = !(phase === 'zieh' || phase === 'roll');
+  }
+  function tick() {
+    temp += 0.45;
+    if (phase === 'zieh') vol += 0.36;
+    if (phase === 'roll') vol += 0.03;
+    if (temp >= 80) { finish(true); return; }
+    draw();
+  }
+  function start() {
+    temp = 6; vol = 0; volAtSwitch = null; phase = 'zieh';
+    $('#mk-result', body).innerHTML = placeholder;
+    clearInterval(iv);
+    iv = trackTimer(setInterval(tick, 100));
+    draw();
+  }
+  function roll() { volAtSwitch = vol; phase = 'roll'; draw(); }
+  function finish(auto) {
+    clearInterval(iv); phase = 'done'; draw();
+    const v = Math.round(volAtSwitch === null ? vol : volAtSwitch);
+    const t = Math.round(temp);
+    let vRes, tRes, foam, fit, good = 0;
+    if (volAtSwitch === null) { vRes = { c: 'berry', t: 'Rollphase ausgelassen', d: 'Ohne Strudel bleiben die großen Luftblasen erhalten – grober Bauschaum statt Microfoam.' }; foam = 'Grobporiger Bauschaum'; fit = 'Kein klassisches Getränk – nochmal versuchen.'; }
+    else if (v < 12) { vRes = { c: 'caramel', t: `Wenig Luft (+${v} %)`, d: 'Zu früh gewechselt. Der Schaum bleibt sehr flüssig.' }; foam = 'Sehr flüssig, kaum Volumen'; fit = 'Höchstens Flat White – für Cappuccino zu dünn.'; }
+    else if (v < 20) { vRes = { c: 'caramel', t: `Knapp (+${v} %)`, d: 'Etwas unter dem Ziel von 20–30 %. Seidig, aber mit wenig Volumen.' }; foam = 'Seidig, flach'; fit = 'Ideal für Flat White.'; good++; }
+    else if (v <= 30) { vRes = { c: 'sage', t: `Ideal (+${v} %)`, d: 'Genau im Zielbereich von 20–30 %.' }; foam = 'Cremiger, fließfähiger Microfoam'; fit = 'Perfekt für Cappuccino und Latte Art.'; good++; }
+    else if (v <= 38) { vRes = { c: 'caramel', t: `Etwas viel Luft (+${v} %)`, d: 'Über dem Ziel. Der Schaum wird fester.' }; foam = 'Stabiler, festerer Schaum'; fit = 'Eher Latte Macchiato – trägt den Espresso.'; good++; }
+    else { vRes = { c: 'berry', t: `Zu viel Luft (+${v} %)`, d: 'Zu lange gezogen – steifer Bauschaum.' }; foam = 'Steifer Bauschaum'; fit = 'Nicht geeignet für Latte Art.'; }
+    if (auto || t > 70) tRes = { c: 'berry', t: `Verbrannt (${t} °C)`, d: 'Weit über 65 °C – die Milch ist verbrannt. Ventil schließen, sobald das Kännchen kaum noch zu halten ist.' };
+    else if (t < 55) tRes = { c: 'berry', t: `Zu kühl (${t} °C)`, d: 'Das Kännchen war noch nicht „kaum zu halten“ – das Getränk wird lauwarm.' };
+    else if (t < 60) { tRes = { c: 'caramel', t: `Knapp (${t} °C)`, d: 'Fast im Ziel – noch einen Moment länger rollen.' }; good += 0.5; }
+    else if (t <= 65) { tRes = { c: 'sage', t: `Perfekt (${t} °C)`, d: 'Genau im Zielbereich von 60–65 °C.' }; good++; }
+    else { tRes = { c: 'caramel', t: `Etwas heiß (${t} °C)`, d: 'Leicht über 65 °C. Etwas früher schließen.' }; good += 0.5; }
+    const verdict = good >= 2 ? 'Barista-Niveau!' : good >= 1 ? 'Auf gutem Weg' : 'Nochmal üben';
+    const row = r => `<div class="rounded-xl border-l-4 border-${r.c} bg-paper p-3"><p class="font-semibold text-bean text-sm">${r.t}</p><p class="text-xs mt-0.5">${r.d}</p></div>`;
+    $('#mk-result', body).innerHTML = `
+      <div class="fade-in">
+        <div class="flex items-baseline justify-between"><p class="label">Ergebnis</p><p class="font-display text-xl text-bean">${verdict}</p></div>
+        <div class="mt-2 grid gap-2">${row(vRes)}${row(tRes)}</div>
+        <div class="mt-3 rounded-xl bg-crema p-3 text-sm"><p><strong class="text-bean">Schaum:</strong> ${foam}</p><p class="mt-1"><strong class="text-bean">Passt zu:</strong> ${fit}</p></div>
+      </div>`;
+    if (window.innerWidth < 1024) $('#mk-result', body).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  $('#mk-start', body).addEventListener('click', start);
+  $('#mk-roll', body).addEventListener('click', roll);
+  $('#mk-stop', body).addEventListener('click', () => finish(false));
+  $('#mk-guided', body).addEventListener('change', draw);
+  draw();
+};
+
+/* ---------- Getränke-Guide (Modul 4) ---------- */
+TOOLS.drinks = root => {
+  const D = {
+    cap: { n: 'Cappuccino', glass: false, layers: [['Milchschaum · 1–2 cm Krone', '#F3ECE3', 30], ['Heiße Milch', '#E4D3BF', 35], ['Espresso', '#5A3A26', 35]],
+      foam: 'Voluminöser, cremiger, aber fließfähiger Microfoam.', text: 'Eine Lektion in Balance: je ein Teil Espresso, heiße Milch und Milchschaum. Die samtige Krone verbindet sich beim Trinken mit dem Kaffee-Milch-Gemisch darunter.' },
+    flat: { n: 'Flat White', glass: false, layers: [['Dünne, glänzende Schaumschicht', '#F3ECE3', 9], ['Espresso & Milch, voll integriert', '#9A6E4E', 91]],
+      foam: 'Sehr flüssiger, seidiger Microfoam mit geringem Volumen.', text: 'Basis ist ein doppelter Espresso (oder Ristretto). Der Schaum integriert sich vollständig – ein kräftiges, kaffeebetontes Getränk mit cremigem Mundgefühl.' },
+    lm: { n: 'Latte Macchiato', glass: true, layers: [['Dicke Milchschaumhaube', '#F6F0E7', 30], ['Espresso-Ring', '#6B4226', 14], ['Heiße Milch', '#EDE3D4', 56]],
+      foam: 'Stabiler, etwas festerer Schaum, der den Espresso „tragen“ kann.', text: 'Der Espresso wird vorsichtig in das Glas mit bereits aufgeschäumter Milch gegossen. So entstehen drei Schichten – ein visueller Test deines Könnens.' }
+  };
+  root.innerHTML = shell('dk', '2 · Üben · Getränke', 'Getränke-Guide', 'Jedes Getränk braucht eine andere Schaumtextur. Vergleiche Aufbau und Schaum der drei Klassiker.');
+  const body = $('#dk-body', root);
+  body.innerHTML = `<div class="card p-5 sm:p-6">
+      <div class="flex flex-wrap gap-1" role="tablist">${Object.entries(D).map(([k, v], i) => `<button type="button" role="tab" class="tab" data-k="${k}" aria-selected="${i === 0}">${v.n}</button>`).join('')}</div>
+      <div id="dk-view" class="mt-6"></div></div>`;
+  function show(k) {
+    const d = D[k];
+    $$('.tab', body).forEach(t => t.setAttribute('aria-selected', t.dataset.k === k));
+    const shape = d.glass ? 'w-28 h-64 rounded-b-xl rounded-t-sm' : 'w-44 h-36 rounded-b-[2.5rem] rounded-t-md';
+    $('#dk-view', body).innerHTML = `<div class="grid sm:grid-cols-[auto_1fr] gap-8 items-center fade-in">
+        <div class="flex items-end gap-4 justify-center">
+          <div class="${shape} border-4 border-ink/80 overflow-hidden flex flex-col bg-paper">
+            ${d.layers.map(([, c, h]) => `<div style="height:${h}%;background:${c}"></div>`).join('')}
+          </div>
+          <ul class="space-y-2 text-xs">${d.layers.map(([l, c]) => `<li class="flex items-center gap-2"><span class="w-3 h-3 rounded-full border border-sand" style="background:${c}"></span>${l}</li>`).join('')}</ul>
+        </div>
+        <div>
+          <h3 class="font-display text-2xl text-bean">${d.n}</h3>
+          <p class="mt-2 text-sm">${d.text}</p>
+          <div class="mt-4 rounded-xl bg-crema p-4 text-sm"><p class="label">Benötigter Schaum</p><p class="mt-1 text-bean font-medium">${d.foam}</p></div>
+        </div></div>`;
+  }
+  $$('.tab', body).forEach(t => t.addEventListener('click', () => show(t.dataset.k)));
+  show('cap');
+};
+
+/* ---------- Workflow-Training (Modul 5) ---------- */
+TOOLS.order = root => {
+  const STEPS = [
+    { t: 'Maschine, Siebträger & Tassen vorheizen', w: 'Kaltes Metall entzieht Energie – ohne Vorheizen wird der Espresso sauer.' },
+    { t: 'Bohnen frisch mahlen und 18 g abwiegen', w: 'Input zuerst exakt festlegen – sonst ist die Ratio Zufall.' },
+    { t: 'Kaffeemehl gleichmäßig verteilen (Leveln)', w: 'Verteilt wird vor dem Verdichten, sonst entsteht Channeling.' },
+    { t: 'Eben und gleichmäßig tampern', w: 'Erst nach dem Leveln – ein ebener Puck ist die Basis.' },
+    { t: 'Brühgruppe kurz flushen', w: 'Unmittelbar vor dem Einspannen: reinigt die Dusche, stabilisiert die Temperatur.' },
+    { t: 'Einspannen, Bezug & Timer gleichzeitig starten', w: 'Nur ein synchroner Start macht die Zeit aussagekräftig.' },
+    { t: 'Bei 36 g stoppen und Zeit prüfen (25–35 s)', w: 'Output und Zeit sind deine Kontrollwerte für den Mahlgrad.' },
+    { t: 'Espresso umrühren und servieren', w: 'Umrühren verbindet die intensiven und wässrigen Phasen.' }
+  ];
+  root.innerHTML = shell('od', '2 · Üben · Reihenfolge', 'Workflow-Training', 'Bringe die Arbeitsschritte für einen Espresso in die richtige Reihenfolge. Tippe die Bausteine nacheinander an; zum Entfernen tippst du sie im Ablauf erneut an.');
+  const body = $('#od-body', root);
+  let pool, seq, checked;
+  function reset() {
+    do { pool = shuffle(STEPS.map((_, i) => i)); } while (pool.every((v, i) => v === i));
+    seq = []; checked = false; draw();
+  }
+  function draw() {
+    const ok = checked ? seq.filter((v, i) => v === i).length : 0;
+    body.innerHTML = `<div class="grid md:grid-cols-2 gap-5">
+      <div class="card p-5"><p class="label mb-3">Bausteine</p>
+        <div class="grid gap-2">${pool.map(i => `<button type="button" class="opt" data-add="${i}">${STEPS[i].t}</button>`).join('') || '<p class="text-sm text-ink-soft">Alle Bausteine platziert.</p>'}</div></div>
+      <div class="card p-5"><p class="label mb-3">Dein Ablauf</p>
+        <ol class="grid gap-2">${seq.map((i, pos) => {
+          const right = checked && i === pos;
+          const cls = !checked ? 'border-sand bg-paper' : right ? 'border-sage bg-sage/10' : 'border-berry bg-berry/10';
+          return `<li><button type="button" ${checked ? 'disabled' : ''} data-rm="${pos}" class="w-full text-left rounded-xl border ${cls} px-3 py-2.5 text-sm flex gap-3">
+              <span class="font-display text-caramel-ink w-5 shrink-0">${checked ? (right ? '✓' : '✗') : pos + 1}</span><span><span class="text-bean">${STEPS[i].t}</span>
+              ${checked && !right ? `<span class="block text-xs mt-1 text-ink">Gehört an Position ${i + 1}. ${STEPS[i].w}</span>` : ''}</span></button></li>`;
+        }).join('') || '<li class="text-sm text-ink-soft">Noch leer – tippe links auf den ersten Schritt.</li>'}</ol>
+        <div class="mt-4 flex flex-wrap gap-2 items-center">
+          ${checked ? `<p class="font-display text-xl text-bean mr-auto">${ok} von ${STEPS.length} richtig${ok === STEPS.length ? ' – perfekter Workflow!' : ''}</p><button type="button" id="od-reset" class="btn btn-primary">Neu mischen</button>`
+          : `<button type="button" id="od-check" class="btn btn-primary" ${seq.length < STEPS.length ? 'disabled' : ''}>Prüfen</button><button type="button" id="od-reset" class="btn btn-ghost">Zurücksetzen</button>`}
+        </div></div></div>`;
+    $$('[data-add]', body).forEach(b => b.addEventListener('click', () => { const i = +b.dataset.add; pool = pool.filter(x => x !== i); seq.push(i); draw(); }));
+    $$('[data-rm]', body).forEach(b => b.addEventListener('click', () => { if (checked) return; const pos = +b.dataset.rm; pool.push(seq[pos]); seq.splice(pos, 1); draw(); }));
+    const c = $('#od-check', body); if (c) c.addEventListener('click', () => { checked = true; draw(); });
+    $('#od-reset', body).addEventListener('click', reset);
+  }
+  reset();
+};
+
+/* ---------- Schicht-Checkliste (Modul 5) ---------- */
+TOOLS.checklist = root => {
+  const ITEMS = [
+    ['Maschine vollständig aufgeheizt, Siebträger eingespannt', 'Vor Schichtbeginn'],
+    ['Tassen vorgewärmt', 'Vor Schichtbeginn'],
+    ['Röstdatum geprüft (1–8 Wochen)', 'Vor Schichtbeginn'],
+    ['Waage (0,1 g) und Timer bereit', 'Vor Schichtbeginn'],
+    ['Mühle per Testbezug eingestellt (18 g → 36 g in 25–35 s)', 'Vor Schichtbeginn'],
+    ['Vor jedem Bezug: Brühgruppe kurz geflusht', 'Während der Schicht'],
+    ['Nach jedem Schäumen: Dampflanze abgewischt und abgedampft', 'Während der Schicht'],
+    ['Brühgruppe und Siebträger von Kaffeeresten gereinigt', 'Schichtende']
+  ];
+  root.innerHTML = shell('ck', '2 · Üben · Checkliste', 'Schicht-Checkliste', 'Für die Praxis an der Maschine. Dein Häkchen-Stand bleibt auf diesem Gerät gespeichert.');
+  const body = $('#ck-body', root);
+  function draw() {
+    const done = ITEMS.filter((_, i) => state.checklist[i]).length;
+    const groups = [...new Set(ITEMS.map(x => x[1]))];
+    body.innerHTML = `<div class="card p-5 sm:p-6">
+      <div class="flex items-center gap-3"><div class="flex-1 h-2 rounded-full bg-sand overflow-hidden"><div class="h-full bg-sage transition-all" style="width:${done / ITEMS.length * 100}%"></div></div><span class="text-xs font-semibold tabular-nums">${done}/${ITEMS.length}</span></div>
+      <div class="mt-5 grid md:grid-cols-3 gap-5">${groups.map(g => `<div><p class="label mb-2">${g}</p><ul class="space-y-2">${ITEMS.map((it, i) => it[1] !== g ? '' : `
+        <li><label class="flex gap-3 items-start rounded-xl border ${state.checklist[i] ? 'border-sage/50 bg-sage/10' : 'border-sand bg-paper'} p-3 cursor-pointer text-sm">
+          <input type="checkbox" data-i="${i}" ${state.checklist[i] ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-[#6F7F5E] shrink-0">
+          <span class="${state.checklist[i] ? 'line-through text-ink-soft' : 'text-bean'}">${it[0]}</span></label></li>`).join('')}</ul></div>`).join('')}</div>
+      <button type="button" id="ck-reset" class="btn btn-ghost mt-5">Neue Schicht starten</button></div>`;
+    $$('input[data-i]', body).forEach(cb => cb.addEventListener('change', () => { state.checklist[cb.dataset.i] = cb.checked; saveState(); draw(); }));
+    $('#ck-reset', body).addEventListener('click', () => { state.checklist = {}; saveState(); draw(); });
+  }
+  draw();
+};
+
+/* =========================================================
+   Lernkarten & Quiz
+   ========================================================= */
+function mountLessons(mod) {
+  const wrap = $('#lessons-body');
+  let i = 0;
+  const n = mod.lessons.length;
+  function draw() {
+    const l = mod.lessons[i];
+    wrap.innerHTML = `<div class="card p-6 sm:p-8 min-h-[300px] flex flex-col fade-in">
+      <div class="flex items-center justify-between gap-4">
+        <span class="text-xs text-ink-soft">Karte ${i + 1} von ${n}</span>
+        <div class="flex">${mod.lessons.map((_, k) => `<button type="button" data-k="${k}" aria-label="Karte ${k + 1}" ${k === i ? 'aria-current="step"' : ''} class="h-11 px-1 flex items-center group"><span class="block h-2 rounded-full transition-all ${k === i ? 'w-6 bg-caramel' : 'w-2 bg-sand group-hover:bg-caramel/60'}"></span></button>`).join('')}</div>
+      </div>
+      <h3 class="font-display text-2xl sm:text-3xl text-bean mt-3">${l.t}</h3>
+      <div class="lesson mt-4 leading-relaxed">${l.b}</div>
+      ${l.key ? merke(l.key) : ''}
+      <div class="mt-auto pt-6 flex justify-between gap-3">
+        <button type="button" id="ls-prev" class="btn btn-ghost" ${i === 0 ? 'disabled' : ''}>← Zurück</button>
+        <button type="button" id="ls-next" class="btn btn-primary">${i === n - 1 ? 'Zum Werkzeug ↓' : 'Weiter →'}</button>
+      </div></div>`;
+    $$('[data-k]', wrap).forEach(b => b.addEventListener('click', () => { i = +b.dataset.k; draw(); }));
+    $('#ls-prev', wrap).addEventListener('click', () => { if (i > 0) { i--; draw(); } });
+    $('#ls-next', wrap).addEventListener('click', () => {
+      if (i < n - 1) { i++; draw(); }
+      else { const t = document.getElementById('tool-' + mod.tools[0]); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  }
+  draw();
+}
+
+function mountQuiz(mod) {
+  const el = $('#quiz-body');
+  let order, qi, score;
+  function start() {
+    order = mod.quiz.map(q => Object.assign({}, q, { perm: shuffle(q.o.map((_, k) => k)) }));
+    qi = 0; score = 0; draw();
+  }
+  function draw() {
+    if (qi >= order.length) return finish();
+    const q = order[qi];
+    el.innerHTML = `<div class="card p-6 sm:p-8 fade-in">
+      <div class="flex items-center justify-between"><span class="text-xs text-ink-soft">Frage ${qi + 1} von ${order.length}</span>
+        <div class="flex gap-1">${order.map((_, k) => `<span class="h-1.5 w-6 rounded-full ${k < qi ? 'bg-caramel' : k === qi ? 'bg-bean' : 'bg-sand'}"></span>`).join('')}</div></div>
+      <h3 class="font-display text-xl sm:text-2xl text-bean mt-3">${q.q}</h3>
+      <div class="mt-5 grid gap-2">${q.perm.map(oi => `<button type="button" class="opt" data-oi="${oi}">${q.o[oi]}</button>`).join('')}</div>
+      <div id="qz-fb" aria-live="polite"></div></div>`;
+    $$('.opt', el).forEach(b => b.addEventListener('click', () => answer(+b.dataset.oi)));
+  }
+  function answer(oi) {
+    const q = order[qi], ok = oi === q.c;
+    if (ok) score++;
+    $$('.opt', el).forEach(b => {
+      b.disabled = true;
+      const v = +b.dataset.oi;
+      if (v === q.c) b.classList.add('opt-correct');
+      else if (v === oi) b.classList.add('opt-wrong');
+      else b.classList.add('opacity-50');
+    });
+    const specific = !ok && q.w && q.w[oi] ? `<p class="mt-2 text-sm"><strong class="text-bean">Zu deiner Antwort:</strong> ${q.w[oi]}</p>` : '';
+    $('#qz-fb', el).innerHTML = `<div class="mt-5 rounded-xl border p-4 fade-in ${ok ? 'border-sage/50 bg-sage/10' : 'border-berry/40 bg-berry/5'}">
+        <p class="font-semibold text-bean">${ok ? 'Richtig.' : 'Nicht ganz.'}</p>
+        ${specific}
+        <p class="mt-2 text-sm"><strong class="text-bean">Warum:</strong> ${q.e}</p></div>
+      <div class="mt-4 flex justify-end"><button type="button" id="qz-next" class="btn btn-primary">${qi === order.length - 1 ? 'Auswertung' : 'Nächste Frage →'}</button></div>`;
+    $('#qz-next', el).addEventListener('click', () => { qi++; draw(); });
+    $('#qz-next', el).focus({ preventScroll: true });
+  }
+  function finish() {
+    const pct = score / order.length;
+    const passed = pct >= 0.75;
+    state.scores[mod.id] = Math.max(state.scores[mod.id] || 0, Math.round(pct * 100));
+    if (passed && !state.completed.includes(mod.id)) state.completed.push(mod.id);
+    saveState(); renderProgress(); renderNav(mod.id);
+    const idx = MODULES.indexOf(mod), next = MODULES[idx + 1];
+    el.innerHTML = `<div class="card p-6 sm:p-8 text-center fade-in">
+      <p class="eyebrow">${passed ? 'Modul abgeschlossen' : 'Fast geschafft'}</p>
+      <p class="font-display text-5xl text-bean mt-2">${score}/${order.length}</p>
+      <p class="mt-3 text-sm max-w-md mx-auto">${passed ? 'Stark! Dein Fortschritt ist gespeichert. Festige das Wissen jetzt in der Praxis.' : 'Ab 75 % gilt das Modul als abgeschlossen. Schau dir die Lernkarten nochmal an und versuche es erneut.'}</p>
+      <div class="mt-6 flex flex-wrap gap-2 justify-center">
+        <button type="button" id="qz-retry" class="btn btn-ghost">Quiz wiederholen</button>
+        ${next ? `<a href="#${next.id}" class="btn btn-primary">Weiter: ${next.short} →</a>` : `<a href="#home" class="btn btn-primary">Zur Übersicht</a>`}
+      </div></div>`;
+    $('#qz-retry', el).addEventListener('click', start);
+  }
+  start();
+}
+
+/* =========================================================
+   Ansichten
+   ========================================================= */
+function nextModuleId() { const m = MODULES.find(x => !state.completed.includes(x.id)); return m ? m.id : MODULES[0].id; }
+
+function renderHome() {
+  const done = state.completed.length;
+  const toolLinks = [
+    ['m1', 'freshness', 'Frische-Check', 'Röstdatum prüfen'],
+    ['m2', 'troubleshooter', 'Troubleshooter', 'Shot diagnostizieren'],
+    ['m3', 'ratio', 'Brührechner', 'Ratio & Shot-Timer'],
+    ['m4', 'milk', 'Milch-Simulator', 'Ziehen & Rollen üben'],
+    ['m5', 'order', 'Workflow-Training', 'Reihenfolge üben'],
+    ['m5', 'checklist', 'Schicht-Checkliste', 'Für die Maschine']
+  ];
+  app.innerHTML = `<section class="fade-in space-y-10">
+    <div class="rounded-3xl bg-bean text-paper p-6 sm:p-10 relative overflow-hidden">
+      <svg class="absolute -right-10 -bottom-10 w-64 h-64 opacity-[.08]" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="50" rx="30" ry="42" fill="#FBF8F4"/><path d="M50 10 C38 35 62 65 50 90" stroke="#2A1E17" stroke-width="5" fill="none"/></svg>
+      <p class="text-xs uppercase tracking-[.2em] text-caramel font-semibold">Barista Grundkurs · Digitaler Lernbegleiter</p>
+      <h1 class="font-display text-3xl sm:text-5xl mt-3 leading-tight max-w-2xl">Die magischen vier M – von der Bohne bis zum Herz in der Tasse.</h1>
+      <p class="mt-4 max-w-xl text-paper/80">Vor der Praxis vorbereiten, nach der Praxis festigen. Jedes Modul: kurze Lernkarten, ein interaktives Werkzeug und ein Micro-Quiz.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="#${nextModuleId()}" class="btn btn-light">${done === 0 ? 'Kurs starten' : done === MODULES.length ? 'Nochmal durchgehen' : 'Weiterlernen'} →</a>
+        <a href="#m2/tool-troubleshooter" class="btn border border-paper/30 text-paper hover:bg-paper/10">Shot-Problem? Zum Troubleshooter</a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-8 max-w-2xl">
+        ${[['Miscela', 'die Mischung'], ['Macchina', 'die Maschine'], ['Macinacaffè', 'die Mühle'], ['Mano', 'die Hand']].map(([a, b]) => `<div class="rounded-xl bg-paper/10 px-3 py-2.5"><p class="font-display text-lg">${a}</p><p class="text-xs text-paper/70">${b}</p></div>`).join('')}
+      </div>
+    </div>
+    <div>
+      <div class="flex items-baseline justify-between"><h2 class="font-display text-2xl text-bean">Lernpfad</h2><span class="text-sm text-ink-soft">${done} von ${MODULES.length} abgeschlossen</span></div>
+      <div class="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        ${MODULES.map((m, i) => {
+          const c = state.completed.includes(m.id), s = state.scores[m.id];
+          return `<a href="#${m.id}" class="card p-5 group hover:border-caramel transition flex flex-col">
+            <div class="flex items-center justify-between">
+              <span class="w-9 h-9 rounded-full grid place-items-center font-display ${c ? 'bg-sage text-white' : 'bg-crema text-bean'}">${c ? '✓' : i + 1}</span>
+              <span class="text-xs font-semibold ${c ? 'text-sage' : 'text-ink-soft'}">${c ? 'Abgeschlossen' : s != null ? `Bestes Quiz: ${s} %` : 'Offen'}</span>
+            </div>
+            <p class="eyebrow mt-4">${m.m}</p>
+            <h3 class="font-display text-xl text-bean mt-1">${m.title}</h3>
+            <p class="text-sm text-ink-soft mt-2 flex-1">${m.intro}</p>
+            <span class="mt-4 text-sm font-semibold text-roast group-hover:translate-x-1 transition">${c ? 'Wiederholen' : 'Starten'} →</span>
+          </a>`;
+        }).join('')}
+      </div>
+    </div>
+    <div>
+      <h2 class="font-display text-2xl text-bean">Werkzeugkasten</h2>
+      <p class="text-sm text-ink-soft mt-1">Direkt zu den Trainings-Tools – ideal an der Maschine.</p>
+      <div class="mt-4 grid grid-cols-2 lg:grid-cols-3 gap-3">
+        ${toolLinks.map(([m, t, a, b]) => `<a href="#${m}/tool-${t}" class="card p-4 hover:border-caramel transition"><p class="font-semibold text-bean text-sm">${a}</p><p class="text-xs text-ink-soft mt-0.5">${b}</p></a>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderModule(mod) {
+  const idx = MODULES.indexOf(mod);
+  const prev = MODULES[idx - 1], next = MODULES[idx + 1];
+  const done = state.completed.includes(mod.id);
+  app.innerHTML = `<article class="fade-in space-y-12">
+    <header>
+      <div class="flex items-center gap-3"><p class="eyebrow">Modul ${idx + 1} · ${mod.m}</p>${done ? '<span class="text-xs font-semibold rounded-full bg-sage/15 text-sage px-2 py-0.5">✓ abgeschlossen</span>' : ''}</div>
+      <h1 class="font-display text-3xl sm:text-4xl text-bean mt-2">${mod.title}</h1>
+      <p class="mt-3 text-ink-soft max-w-2xl">${mod.intro}</p>
+      <div class="mt-4 flex flex-wrap gap-2">${mod.goals.map(g => `<span class="rounded-full border border-sand bg-paper px-3 py-1 text-xs text-bean">${g}</span>`).join('')}</div>
+    </header>
+    <section aria-labelledby="h-lessons">
+      <p class="eyebrow">1 · Lernen</p><h2 id="h-lessons" class="font-display text-2xl text-bean mt-1 mb-4">Lernkarten</h2>
+      <div id="lessons-body"></div>
+    </section>
+    <div class="-mx-4 sm:mx-0 rounded-none sm:rounded-3xl bg-crema px-4 py-7 sm:p-8 space-y-12">${mod.tools.map(t => `<section id="tool-${t}" class="scroll-mt-28"></section>`).join('')}</div>
+    <section id="quiz" class="scroll-mt-28" aria-labelledby="h-quiz">
+      <p class="eyebrow">3 · Prüfen</p><h2 id="h-quiz" class="font-display text-2xl sm:text-3xl text-bean mt-1">Micro-Quiz</h2>
+      <p class="text-sm text-ink-soft mt-2">Ab 75 % richtigen Antworten gilt das Modul als abgeschlossen.</p>
+      <div id="quiz-body" class="mt-5"></div>
+    </section>
+    <nav class="flex justify-between gap-3 pt-6 border-t border-sand">
+      ${prev ? `<a href="#${prev.id}" class="btn btn-ghost">← ${prev.short}</a>` : '<a href="#home" class="btn btn-ghost">← Übersicht</a>'}
+      ${next ? `<a href="#${next.id}" class="btn btn-primary">${next.short} →</a>` : '<a href="#home" class="btn btn-primary">Übersicht</a>'}
+    </nav>
+  </article>`;
+  mountLessons(mod);
+  mod.tools.forEach(t => TOOLS[t](document.getElementById('tool-' + t)));
+  mountQuiz(mod);
+}
+
+function renderNav(cur) {
+  const items = [{ id: 'home', label: 'Übersicht', sub: 'Start' }].concat(MODULES.map((m, i) => ({ id: m.id, label: m.short, sub: `${i + 1} · ${m.m}` })));
+  $('#side-nav').innerHTML = items.map(it => {
+    const done = state.completed.includes(it.id);
+    const badge = it.id === 'home' ? '⌂' : done ? '✓' : it.sub.split(' ')[0];
+    return `<a href="#${it.id}" class="nav-item" ${it.id === cur ? 'aria-current="page"' : ''}>
+      <span class="w-7 h-7 shrink-0 rounded-full grid place-items-center text-xs font-semibold ${done ? 'bg-sage text-white' : it.id === cur ? 'bg-paper/15' : 'bg-crema text-bean'}">${badge}</span>
+      <span class="leading-tight"><span class="block font-medium">${it.label}</span><span class="block text-xs opacity-70">${it.id === 'home' ? 'Lernpfad & Tools' : it.sub.split('· ')[1]}</span></span></a>`;
+  }).join('');
+  $('#mobile-nav').innerHTML = items.map(it => `<a href="#${it.id}" class="pill" ${it.id === cur ? 'aria-current="page"' : ''}>${state.completed.includes(it.id) ? '✓ ' : ''}${it.label}</a>`).join('');
+  const active = $('#mobile-nav [aria-current="page"]');
+  if (active) active.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+
+function renderProgress() {
+  const n = state.completed.filter(id => MODULES.some(m => m.id === id)).length;
+  $('#progress-bar').style.width = (n / MODULES.length * 100) + '%';
+  $('#progress-text').textContent = `${n}/${MODULES.length}`;
+  $('#progress-track').setAttribute('aria-valuenow', n);
+}
+
+/* =========================================================
+   Routing
+   ========================================================= */
+const app = $('#app');
+let currentHash = (location.hash || '').replace('#', '') || 'home';
+function go(h) {
+  currentHash = h || 'home';
+  try { history.replaceState(null, '', '#' + currentHash.split('/')[0]); } catch (e) { /* Vorschau ohne History */ }
+  route();
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  e.preventDefault();
+  go(a.getAttribute('href').slice(1));
+});
+function route() {
+  clearTimers();
+  const [id, anchor] = currentHash.split('/');
+  const mod = MODULES.find(m => m.id === id);
+  if (mod) renderModule(mod); else renderHome();
+  renderNav(mod ? mod.id : 'home');
+  renderProgress();
+  if (anchor) {
+    setTimeout(() => { const t = document.getElementById(anchor); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+  } else {
+    window.scrollTo(0, 0);
+  }
+}
+window.addEventListener('hashchange', () => { const h = location.hash.replace('#', '') || 'home'; if (h !== currentHash) { currentHash = h; route(); } });
+let resetArmed = false;
+$('#reset-progress').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (!resetArmed) {
+    resetArmed = true; b.textContent = 'Wirklich alles zurücksetzen? Nochmal klicken';
+    setTimeout(() => { resetArmed = false; b.textContent = 'Lernfortschritt zurücksetzen'; }, 4000);
+    return;
+  }
+  resetArmed = false; b.textContent = 'Lernfortschritt zurücksetzen';
+  state = JSON.parse(JSON.stringify(DEFAULT_STATE)); saveState(); go('home');
+});
+route();
+</script>
+</div>
+</body>
+</html>
